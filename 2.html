@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7fbf9">
+<title>白亮第二天AI 笔记</title>
+<style>
+:root{--ink:#163b38;--muted:#49645e;--green:#17675b;--edge:#d8e8e1;--paper:#f7fbf9}
+*{box-sizing:border-box}
+html{scroll-padding-top:5rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--green);text-underline-offset:.25em}
+a:focus-visible{outline:3px solid #16776c;outline-offset:4px}
+.top{position:sticky;top:0;z-index:2;border-bottom:1px solid var(--edge);background:var(--paper)}
+.top nav,.wrap{width:min(1040px,calc(100% - 40px));margin:auto}
+.top nav{display:flex;justify-content:space-between;align-items:center;min-height:58px;gap:12px}
+.top nav div{display:flex;gap:20px}
+.top a{text-decoration:none;font-size:.9rem;font-weight:650}
+.hero{position:relative;overflow:hidden;isolation:isolate;margin:36px 0 52px;padding:clamp(26px,6vw,70px);border:1px solid #cee8dd;border-radius:28px;background:linear-gradient(122deg,#edf9f2,#d9f0e6)}
+.hero h1{font-size:clamp(2.15rem,5.2vw,4rem);letter-spacing:-.04em;line-height:1.2;margin:.24em 0}
+.hero p,.chapter header p{color:var(--muted);margin:.5em 0 0}
+.index{font-size:.8rem;font-weight:700;letter-spacing:.1em;color:var(--green)}
+.art{position:absolute;right:7%;bottom:14%;z-index:-1;width:24%;height:72%;pointer-events:none}
+.art i{position:absolute;width:74%;height:40%;border-radius:14px;right:0;bottom:0;background:#aedfcc}
+.art i:nth-child(2){right:9%;bottom:23%;background:#94cfba}
+.art i:nth-child(3){right:23%;bottom:48%;background:repeating-linear-gradient(0deg,white 0 13px,#b6dbce 13px 14px,white 14px 19px);border:12px solid white;box-shadow:0 8px 20px #326b5020}
+h2{font-size:clamp(1.55rem,3.5vw,2.45rem);line-height:1.3;margin:.25em 0}
+h3,p{margin:0}
+.map>p,#practice>p{color:var(--muted)}
+.diagram{display:grid;grid-template-columns:minmax(0,1fr) 9rem minmax(0,1fr);align-items:center;gap:28px;margin:24px 0 48px}
+.branch-list{display:grid;gap:14px}
+.branch{position:relative;display:flex;align-items:center;gap:10px;min-height:62px;padding:12px 16px;border-radius:12px;text-decoration:none;color:var(--ink);border:1px solid transparent}
+.branch:hover{border-color:#63998b}
+.branch span{font-size:.85rem;color:var(--muted)}
+.branch b{margin-left:auto;color:var(--green)}
+.tone-0{background:#e0f1e9}.tone-1{background:#e7f0fa}.tone-2{background:#f8eedb}
+.hub{position:relative;background:var(--green);color:white;text-align:center;border-radius:12px;padding:15px 8px;font-weight:700}
+.branch::after,.hub::before,.hub::after{content:"";position:absolute;width:15px;height:1px;background:#83ad9f;top:50%}
+.branch::after,.hub::after{left:100%}.branch-list:last-child .branch::after,.hub::before{left:auto;right:100%}
+.branch-list{position:relative}
+.branch-list::before{content:"";position:absolute;top:31px;bottom:31px;width:1px;background:#83ad9f;left:calc(100% + 14px)}
+.branch-list:last-child::before{left:auto;right:calc(100% + 14px)}
+.chapter,#practice{border:1px solid var(--edge);border-radius:22px;padding:clamp(18px,5vw,48px);margin:0 0 26px;background:white}
+.flow{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0;margin:24px 0}
+.flow li{background:#e1f2e9;border-radius:8px;padding:5px 10px;font-size:.9rem}
+dl{display:grid;gap:14px;margin:0 0 23px}
+dl div{display:grid;grid-template-columns:9rem 1fr;gap:10px;border-bottom:1px solid var(--edge);padding-bottom:12px}
+dt,h3{font-weight:700;color:var(--green)}dd{margin:0}
+aside{background:#edf6f3;border-radius:12px;padding:15px 18px}
+.check{display:flex;gap:14px;margin:17px 0}.check h3{flex:none}
+.chapter nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid var(--edge);padding-top:12px;font-size:.9rem}
+#practice ol{padding-left:1.5em}
+#practice li{padding:.7em 0;border-bottom:1px solid var(--edge)}
+#practice li a{display:inline-block;margin-left:1em;font-size:.86rem}
+details{margin:16px 0 22px;border:1px solid var(--edge);border-radius:10px;padding:10px 15px}
+summary{cursor:pointer;color:var(--green);font-weight:650}
+details ul{padding-left:1.25em}details li+li{margin-top:12px}
+@media(max-width:620px){
+ .wrap,.top nav{width:calc(100% - 28px)}.top nav div{gap:10px}
+ .hero{margin:22px 0 30px}.art{opacity:.32;right:3%;width:33%}
+ .diagram{grid-template-columns:1fr 1fr;gap:12px;margin-bottom:32px}
+ .hub{grid-row:1;grid-column:1/-1}
+ .branch{padding:8px 9px;gap:5px;font-size:.88rem}
+ .branch::after,.hub::before,.hub::after,.branch-list::before{display:none}
+ dl div{grid-template-columns:1fr;gap:2px}
+}
+@media print{.top,.chapter nav{display:none}.chapter,#practice{break-inside:avoid}}
+</style>
+</head>
+<body id="top">
+<div class="top"><nav aria-label="页面导航"><a href="#top">白亮 · AI 笔记</a><div><a href="#map">思维导图</a><a href="#practice">课后练习</a></div></nav></div>
+<main class="wrap">
+<header class="hero"><div class="art" aria-hidden="true"><i></i><i></i><i></i></div><span class="index">AI 学习手记 / DAY 02</span><h1>白亮第二天AI 笔记</h1><p>从找参考、拆流程，到做出自己的作品</p></header>
+<section class="map" id="map" aria-labelledby="map-title"><h2 id="map-title">思维导图</h2><p>点击分支进入对应章节。</p>
+<div class="diagram"><div class="branch-list"><a class="branch tone-0" href="#chapter-1"><span>01</span><strong>找、拆、做</strong><b aria-hidden="true">↗</b></a><a class="branch tone-1" href="#chapter-2"><span>02</span><strong>音乐制作流程</strong><b aria-hidden="true">↗</b></a><a class="branch tone-2" href="#chapter-3"><span>03</span><strong>模型选择</strong><b aria-hidden="true">↗</b></a></div><div class="hub">AI 实践方法</div><div class="branch-list"><a class="branch tone-0" href="#chapter-4"><span>04</span><strong>生图与 Skill</strong><b aria-hidden="true">↗</b></a><a class="branch tone-1" href="#chapter-5"><span>05</span><strong>提示词与 MCP</strong><b aria-hidden="true">↗</b></a><a class="branch tone-2" href="#chapter-6"><span>06</span><strong>电脑操作与发布</strong><b aria-hidden="true">↗</b></a></div></div></section>
+<section class="chapter" id="chapter-1" aria-labelledby="title-1">
+ <header><span class="index">第 01 章</span><h2 id="title-1">找、拆、做</h2><p>怎样把好参考变成自己的方法？</p></header>
+ <ol class="flow" aria-label="操作流程"><li>定目标</li><li>找参考</li><li>拆规则</li><li>做一版</li><li>对照修改</li></ol>
+ <dl><div><dt>找参考</dt><dd>挑与目标最接近的作品。做歌可以看风格、情绪和听众反馈；做内容可以看选题、开头和评论。</dd></div><div><dt>拆到能复述</dt><dd>让 AI 解释参考好在哪里。遇到术语，请它换成白话并举例，直到我能用自己的话说清楚。</dd></div><div><dt>做并迭代</dt><dd>把拆出的结构用在自己的主题上。反馈指出具体位置和改法，例如把生硬的开头换成一个真实场景。</dd></div></dl>
+ <aside><h3>例子</h3><p>以这份笔记为例，先看参考笔记怎样分节，再提取“主题、要点、行动”的结构。把内容改写为自己的理解，最后检查读者能否在首页找到想看的章节。</p></aside>
+ <div class="check"><h3>自检</h3><p>我能独立说出哪三条规则，并指出它们在作品里的位置吗？</p></div>
+ <details><summary>展开本章细节</summary><ul><li><strong>参考怎么挑</strong><p>先对齐目标、受众和场景，再比较两三个样例。做歌时看曲速、情绪和歌词，做账号时看选题、脚本和评论区反馈。</p></li><li><strong>拆解怎么问</strong><p>请 AI 指出支撑判断的细节。听不懂时，请它用白话和一个反例解释，再用自己的话复述。</p></li><li><strong>修改怎么说</strong><p>交代你需要的角色和验收标准。把“AI 味太重”改成可以执行的反馈，例如删除空泛开头，把抽象评价换成动作和场景。</p></li></ul></details>
+ <nav aria-label="章节导航"><a href="#map">← 思维导图</a><a href="#map">返回导图</a><a href="#chapter-2">下一章 →</a></nav>
+ </section><section class="chapter" id="chapter-2" aria-labelledby="title-2">
+ <header><span class="index">第 02 章</span><h2 id="title-2">用音乐制作练习拆流程</h2><p>怎样确定哪些步骤适合交给 AI？</p></header>
+ <ol class="flow" aria-label="操作流程"><li>列流程</li><li>分配工作</li><li>设验收点</li><li>确认发布</li></ol>
+ <dl><div><dt>列出节点</dt><dd>参考 → 作词 → 作曲 → 编曲 → 录音 → 混音 → 母带 → 上传。</dd></div><div><dt>分配任务</dt><dd>让 AI 先整理参考、给歌词草稿或列出编曲方向。我来选情绪、听人声和混音效果，并确认发布素材。</dd></div><div><dt>逐步验收</dt><dd>每个环节都留一个听得见或看得见的产物。先确认歌词和旋律，再投入录音与后期。</dd></div></dl>
+ <aside><h3>例子</h3><p>做一段 30 秒音乐小样。让 AI 从两首参考曲里整理节奏、情绪和结构，再给两版歌词。选定方向后再编曲，试听时单独检查人声清晰度和整体情绪。</p></aside>
+ <div class="check"><h3>自检</h3><p>每一步有没有一个能试听、查看或明确确认的成果？</p></div>
+ <details><summary>展开本章细节</summary><ul><li><strong>创作阶段</strong><p>找参考时让 AI 整理风格和热点。作词、作曲、编曲先产出备选，再由我确定叙事、旋律和配器方向。</p></li><li><strong>制作阶段</strong><p>录音后可比较音色、咬字和情绪。混音给出参考和可共享的分轨素材，母带用不同播放设备试听。使用合成声音时确认声音授权。</p></li><li><strong>发布阶段</strong><p>准备封面、曲名和简介，统一检查音频版本、素材授权和平台页面的显示效果。</p></li></ul></details>
+ <nav aria-label="章节导航"><a href="#chapter-1">← 上一章</a><a href="#map">返回导图</a><a href="#chapter-3">下一章 →</a></nav>
+ </section><section class="chapter" id="chapter-3" aria-labelledby="title-3">
+ <header><span class="index">第 03 章</span><h2 id="title-3">Codex 模型怎么选</h2><p>任务不一样，模型怎么选？</p></header>
+ <ol class="flow" aria-label="操作流程"><li>判断任务类型</li><li>选模型</li><li>试一小步</li><li>按需升级</li></ol>
+ <dl><div><dt>按任务选</dt><dd>课上示例里，Luna 做批量小活，Terra 做看图和电脑操作，Sol 做日常任务，Astra 留给难题。</dd></div><div><dt>按难度调</dt><dd>从够用的推理强度起步。任务卡住时，先看是否缺参考或验收条件，再决定提高强度或换模型。</dd></div><div><dt>理解 Token</dt><dd>输入与输出都需要处理。同一句话的 Token 数会随模型变化，长材料和长输出都要留出预算。</dd></div></dl>
+ <aside><h3>例子</h3><p>同一项笔记任务可以拆开处理。批量改文件名用轻量模型，看截图找排版问题用视觉模型，重组六章逻辑用日常模型，遇到复杂的材料冲突再提高推理强度。</p></aside>
+ <div class="check"><h3>自检</h3><p>这次升级有明确原因吗？先试过原模型能否完成吗？</p></div>
+ <details><summary>展开本章细节</summary><ul><li><strong>区分工具与模型</strong><p>Codex 是执行项目任务的工具。课堂用四档模型举例，帮助区分批量、视觉、日常和复杂任务。</p></li><li><strong>控制成本</strong><p>Token 是模型处理文本的单位。记录输入材料的长度、预期输出和任务难度，同一任务先从小样看耗时与质量。</p></li><li><strong>何时提高推理强度</strong><p>出现复杂比较、长材料矛盾或多步依赖时再升级。先补齐上下文、示例和判断标准。</p></li></ul></details>
+ <nav aria-label="章节导航"><a href="#chapter-2">← 上一章</a><a href="#map">返回导图</a><a href="#chapter-4">下一章 →</a></nav>
+ </section><section class="chapter" id="chapter-4" aria-labelledby="title-4">
+ <header><span class="index">第 04 章</span><h2 id="title-4">生图练习与 Skill</h2><p>怎样把一次做对的流程留下来？</p></header>
+ <ol class="flow" aria-label="操作流程"><li>挑参考图</li><li>提炼共性</li><li>写成 Skill</li><li>换图验证</li></ol>
+ <dl><div><dt>管理素材</dt><dd>给每个任务建独立项目，把原图、参考、试稿和交付版放在清楚的位置，方便回看每次改动。</dd></div><div><dt>理解原理</dt><dd>自回归可以理解成按顺序逐步预测，扩散可以理解成从噪声逐步还原画面。</dd></div><div><dt>沉淀做法</dt><dd>把参考图的构图、配色和质感整理成规则，写清 Skill 的输入、步骤和交付规格，再用新图验证。</dd></div></dl>
+ <aside><h3>例子</h3><p>用三张参考图提炼明信片的留白、配色和线条。把“保留原照、提取三色、用简笔线条画主体”写成步骤，再用一张全新的照片检验效果。</p></aside>
+ <div class="check"><h3>自检</h3><p>换一张输入图后，输出仍能保留同样的风格和规格吗？</p></div>
+ <details><summary>展开本章细节</summary><ul><li><strong>项目结构</strong><p>一个项目一个文件夹，分别存放原始素材、参考图、生成记录和交付稿。版本名写清修改点，方便回退。</p></li><li><strong>两种生图思路</strong><p>自回归按顺序预测，扩散从噪声逐步去噪。课上也提到混合架构，可以把结构、文字与画面质感作为不同检查项。</p></li><li><strong>Skill 实操</strong><p>表情包可检查动作是否好辨认、透明背景是否干净。明信片可检查留白和配色。做到可复现后，再把操作和输出要求沉淀成 Skill。</p></li></ul></details>
+ <nav aria-label="章节导航"><a href="#chapter-3">← 上一章</a><a href="#map">返回导图</a><a href="#chapter-5">下一章 →</a></nav>
+ </section><section class="chapter" id="chapter-5" aria-labelledby="title-5">
+ <header><span class="index">第 05 章</span><h2 id="title-5">提示词、上下文与 MCP</h2><p>怎样让 AI 读懂任务并调用工具？</p></header>
+ <ol class="flow" aria-label="操作流程"><li>交代背景</li><li>给样例</li><li>分步验收</li><li>按需连接工具</li></ol>
+ <dl><div><dt>写任务单</dt><dd>交代背景、目标、参考和交付格式。把复杂任务切成几步，到了关键节点先检查再继续。</dd></div><div><dt>保留上下文</dt><dd>想试另一种做法时开分支。长对话先写下已确认的决定、待办和关键文件，便于接着做。</dd></div><div><dt>连接工具</dt><dd>MCP 是让 AI 接入外部工具与数据的协议。接入时确认工具来源和权限，凭据由设置管理。</dd></div></dl>
+ <aside><h3>例子</h3><p>可以这样写任务：“把课堂记录整理成六节，每节写一个问题、三条做法和一个例子。先给目录，确认后再写正文。遇到材料矛盾时标出原句。”</p></aside>
+ <div class="check"><h3>自检</h3><p>接手的人仅凭这段任务说明，能判断什么时候算完成吗？</p></div>
+ <details><summary>展开本章细节</summary><ul><li><strong>处理长对话</strong><p>用分支尝试新方案。对话变长时整理已确认的决定、素材位置、待办和验收规则，再继续。</p></li><li><strong>接入 MCP</strong><p>先确定需要的是哪个工具、哪项权限。核对接入资料来源，把订阅凭据交给相应的配置界面管理。</p></li><li><strong>复用开源项目</strong><p>先用最小示例跑通关键功能，再改成自己的用途。发布前检查许可证规定的署名、许可文本和分发条件。</p></li></ul></details>
+ <nav aria-label="章节导航"><a href="#chapter-4">← 上一章</a><a href="#map">返回导图</a><a href="#chapter-6">下一章 →</a></nav>
+ </section><section class="chapter" id="chapter-6" aria-labelledby="title-6">
+ <header><span class="index">第 06 章</span><h2 id="title-6">电脑操作与网页发布</h2><p>怎样把本地成果变成可分享的作品？</p></header>
+ <ol class="flow" aria-label="操作流程"><li>限定操作</li><li>小范围试跑</li><li>检查成品</li><li>发布验证</li></ol>
+ <dl><div><dt>先小范围试跑</dt><dd>先给出明确的操作目标、范围与完成条件。试跑后看结果，再决定是否扩大任务。</dd></div><div><dt>做自己的页面</dt><dd>拆出参考页面的留白、层级和交互，换成自己的内容与表达。复用开源组件时查看许可证。</dd></div><div><dt>交付前检查</dt><dd>检查手机端和电脑端的排版、图片与链接。需要公开分享时，用另一个设备打开发布地址验证。</dd></div></dl>
+ <aside><h3>例子</h3><p>先让 AI 打开本地页面，检查手机宽度下标题是否换行，逐个点目录链接。发布后用另一台设备打开地址，再检查封面图片和跳转是否正常。</p></aside>
+ <div class="check"><h3>自检</h3><p>在另一台设备上，读者能打开作品并完成主要操作吗？</p></div>
+ <details><summary>展开本章细节</summary><ul><li><strong>区分两种执行方式</strong><p>有连接器时可用工具接口处理结构化任务。需要点选现有界面时，可在授权范围内使用电脑操作，先验证一个小步骤。</p></li><li><strong>网页视觉练习</strong><p>从参考中抽取信息层级、间距和交互做法，再为自己的内容画草图。交付前同时检查窄屏排版、键盘导航和页内链接。</p></li><li><strong>发布验收</strong><p>先明确是否需要公开访问，再选择静态托管方式。部署后从另一台设备实测入口、资源加载和导航。</p></li></ul></details>
+ <nav aria-label="章节导航"><a href="#chapter-5">← 上一章</a><a href="#map">返回导图</a><a href="#practice">课后练习 →</a></nav>
+ </section>
+<section id="practice" aria-labelledby="practice-title"><h2 id="practice-title">课后练习清单</h2><p>用一件小作品走完整个流程。</p><ol><li><span>选一个主题和两份参考，写下三条可以直接使用的规则。</span><a href="#chapter-1" aria-label="回看第 1 章">回看章节 ↗</a></li><li><span>画出自己的制作流程，标注 AI 起草的步骤和我验收的节点。</span><a href="#chapter-2" aria-label="回看第 2 章">回看章节 ↗</a></li><li><span>用同一个小任务试两个模型，记下结果差异和选择理由。</span><a href="#chapter-3" aria-label="回看第 3 章">回看章节 ↗</a></li><li><span>把一份做好的操作流程写成 Skill，换一份素材重新测试。</span><a href="#chapter-4" aria-label="回看第 4 章">回看章节 ↗</a></li><li><span>写一份任务单，补上背景、参考、交付格式和验收条件。</span><a href="#chapter-5" aria-label="回看第 5 章">回看章节 ↗</a></li><li><span>检查作品在两种屏幕宽度下的显示，并逐个验证跳转。</span><a href="#chapter-6" aria-label="回看第 6 章">回看章节 ↗</a></li></ol><a href="#map">← 返回思维导图</a></section>
+</main>
+</body>
+</html>

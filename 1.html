@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白亮 AI 学习第一天笔记</title>
+
+
+
+<style>
+/* 风格卡
+参考来源：用户提供的极简产品页截图（忽略截图上的界面插件层）
+一句话风格：近白底、大量留白的现代无衬线产品页；巨字两行近黑/淡灰对比；浅灰圆角模块；克制高端
+色彩：底 #f4f4f4 / 纸面 #f8f8f8 / 字 #111111 / 次标题灰 #adadad / 正文灰 #6a6a6a / 辅助线 #e6e6e6 / 浅灰模块 #f0f0f0 / 卡片 #f3f3f3 / 底栏 #ebebeb
+明暗：整体亮，用浅灰底与白底交替，不做暗色整段
+字体：现代无衬线；标题 Inter Tight 半粗、字距略紧；正文 Inter 常规
+字号层级：首屏标题约为正文 4～6 倍；章节标题大而短；编号更大更轻
+版式：单栏居中（最大约 1120px）；首屏左文右述；章节图文左右交替
+留白：极多；元素不贴边
+形状：中大圆角（模块约 28px，按钮胶囊）；细浅边或无框浅底；几乎无投影
+材质：光滑纯色，无纸纹、无网格、无渐变
+装饰：无水墨、印章、远山、花枝；只用细导航、胶囊按钮、大号编号
+图像：浅灰圆角内容面板代替产品照片
+动效：慢、淡入上移；无粒子
+不要：东方装饰、青绿水墨、渐变波纹、截图插件层
+*/
+:root{
+  --bg:#f4f4f4;
+  --paper:#f8f8f8;
+  --fg:#111111;
+  --title2:#adadad;
+  --muted:#6a6a6a;
+  --nav:#8a8a8a;
+  --line:#e6e6e6;
+  --panel:#f0f0f0;
+  --card:#f3f3f3;
+  --band:#ebebeb;
+  --btn-bd:#dedede;
+  --num:#2a2a2a;
+  --max:1120px;
+  --r:28px;
+  --r-sm:20px;
+  --pill:999px;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --display:"Inter Tight","Inter",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html{scroll-behavior:smooth}
+body{overflow-x:hidden}
+img,svg,video{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.wrap{width:min(var(--max), calc(100% - 48px));margin:0 auto}
+@media (max-width:640px){.wrap{width:calc(100% - 32px)}}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid transparent}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0 18px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:600;font-size:14px;letter-spacing:.02em;color:var(--fg)}
+.nav-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin:0;padding:0;list-style:none}
+.nav-links a{font-size:11px;letter-spacing:.16em;color:var(--nav);font-weight:500}
+.nav-links a:hover{color:var(--fg)}
+.nav-mark{width:18px;height:18px;border:1px solid var(--fg);border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-family:var(--display);font-size:10px;font-weight:700}
+
+/* hero */
+.hero{padding:72px 0 88px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px 56px;align-items:center}
+.kicker{font-size:12px;letter-spacing:.16em;color:var(--nav);margin:0 0 28px;font-weight:500}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(48px,7.2vw,84px);line-height:.98;letter-spacing:-.045em;margin:0 0 36px}
+.hero h1 span{display:block;color:var(--title2);font-weight:650}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border:1px solid var(--btn-bd);background:#fff;border-radius:var(--pill);font-size:13.5px;color:var(--fg);letter-spacing:.01em;cursor:pointer;transition:background .2s ease,border-color .2s ease}
+.pill:hover{background:var(--paper);border-color:#ccc}
+.pill .arr{font-size:14px;line-height:1}
+.pill.solid{background:var(--fg);color:#fff;border-color:var(--fg)}
+.pill.solid:hover{background:#000}
+.words{background:var(--panel);border-radius:var(--r);padding:clamp(28px,4vw,48px);min-height:320px;display:flex;flex-direction:column;justify-content:center;gap:28px}
+.word{display:grid;grid-template-columns:auto 1fr;gap:16px 20px;align-items:baseline}
+.word b{font-family:var(--display);font-size:13px;letter-spacing:.14em;color:var(--title2);font-weight:600}
+.word p{margin:0;font-family:var(--display);font-size:clamp(20px,2.1vw,26px);line-height:1.35;letter-spacing:-.02em;font-weight:600;color:var(--fg)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--fg);margin:0 0 24px}
+.stats div{padding:22px 16px 0 0}
+.stats div+div{padding-left:24px;border-left:1px solid var(--line)}
+.stats b{display:block;font-family:var(--display);font-size:clamp(32px,4vw,44px);letter-spacing:-.03em;line-height:1;font-weight:700}
+.stats b small{font-size:.42em;margin-left:4px;color:var(--muted);font-weight:600}
+.stats span{display:block;margin-top:8px;font-size:13px;color:var(--muted)}
+
+/* features */
+.feature{padding:88px 0;display:grid;grid-template-columns:1fr 1fr;gap:48px 64px;align-items:center}
+.feature.alt{background:transparent}
+.feature.flip .media{order:2}
+.feature.flip .copy{order:1}
+.num{font-family:var(--display);font-size:clamp(40px,5vw,56px);font-weight:650;letter-spacing:-.04em;line-height:1;color:var(--num);margin:0 0 16px}
+.copy h2{font-family:var(--display);font-size:clamp(28px,3.4vw,42px);line-height:1.12;letter-spacing:-.035em;font-weight:700;margin:0 0 16px}
+.copy .lead{margin:0 0 22px;color:var(--muted);font-size:15.5px;line-height:1.7;max-width:34em}
+.more{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--fg);border-bottom:1px solid var(--fg);padding-bottom:1px;cursor:pointer}
+.more:hover{opacity:.6}
+.media{background:var(--panel);border-radius:var(--r);min-height:280px;padding:28px;display:flex;flex-direction:column;justify-content:center}
+.media.pad-lg{padding:36px 32px}
+.media-quote{font-family:var(--display);font-size:clamp(24px,3vw,36px);line-height:1.2;letter-spacing:-.03em;font-weight:650;margin:0}
+.media-quote i{display:block;margin-top:14px;font-style:normal;color:var(--title2);font-size:.48em;letter-spacing:0;font-weight:500}
+
+/* chart */
+.bars{display:flex;flex-direction:column;gap:16px;width:100%}
+.bar-row{display:grid;grid-template-columns:118px 1fr auto;gap:12px;align-items:center}
+.bar-row span{font-size:13px;color:var(--muted)}
+.bar-row em{font-style:normal;font-family:var(--display);font-weight:650;font-size:14px}
+.track{height:8px;background:#e3e3e3;border-radius:var(--pill);overflow:hidden}
+.track i{display:block;height:100%;background:var(--fg);border-radius:var(--pill);width:0}
+.caption{margin:16px 0 0;font-size:12px;color:var(--title2)}
+
+/* flow */
+.flow{display:flex;flex-wrap:wrap;gap:10px 0;align-items:stretch}
+.flow .step{flex:1 1 120px;background:#fff;border-radius:16px;padding:16px 14px;min-width:110px}
+.flow .step b{display:block;font-family:var(--display);font-size:12px;letter-spacing:.1em;color:var(--title2);margin-bottom:6px}
+.flow .step p{margin:0;font-size:14px;font-weight:600;letter-spacing:-.02em}
+.flow .arrow{flex:0 0 28px;display:flex;align-items:center;justify-content:center;color:var(--title2);font-size:18px}
+
+/* compare mini */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.compare article{background:#fff;border-radius:16px;padding:18px 16px}
+.compare h3{margin:0 0 10px;font-family:var(--display);font-size:15px}
+.compare ul{margin:0;padding:0;list-style:none}
+.compare li{font-size:13px;color:var(--muted);padding:3px 0}
+.compare .hi{background:var(--fg);color:#fff}
+.compare .hi h3{color:#fff}
+.compare .hi li{color:#cfcfcf}
+
+/* cards grid like products */
+.section{padding:40px 0 88px}
+.section h2{font-family:var(--display);font-size:clamp(28px,3.4vw,42px);letter-spacing:-.035em;line-height:1.15;margin:0 0 8px}
+.section .sec-lead{color:var(--muted);margin:0 0 32px;max-width:36em}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tile{background:var(--card);border-radius:var(--r-sm);padding:22px 18px 20px;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;border:0;text-align:left;width:100%;color:inherit}
+.tile:hover{background:#ececec}
+.tile .glyph{flex:1;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:42px;font-weight:650;letter-spacing:-.04em;color:#c8c8c8;padding:12px 0 24px}
+.tile h3{margin:0 0 4px;font-size:14px;font-weight:600}
+.tile p{margin:0;font-size:12.5px;color:var(--muted)}
+
+.hw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.hw{background:var(--card);border-radius:var(--r-sm);padding:28px 24px;cursor:pointer;border:0;text-align:left;width:100%;color:inherit}
+.hw:hover{background:#ececec}
+.hw b{display:block;font-family:var(--display);color:var(--title2);font-size:13px;letter-spacing:.12em;margin-bottom:10px}
+.hw h3{margin:0 0 8px;font-family:var(--display);font-size:22px;letter-spacing:-.03em}
+.hw p{margin:0;color:var(--muted);font-size:14px}
+
+/* waffle / checklist */
+.waffle{display:flex;flex-wrap:wrap;gap:8px}
+.cell{appearance:none;border:0;background:#fff;border-radius:12px;padding:12px 12px;text-align:left;cursor:pointer;width:calc(25% - 8px);min-width:140px;flex:1 1 160px;font:inherit;color:inherit}
+.cell:hover{background:#fff;outline:1px solid #d8d8d8}
+.cell small{display:block;color:var(--title2);font-size:11px;letter-spacing:.08em;margin-bottom:4px}
+.cell strong{display:block;font-size:13.5px;font-weight:600}
+
+/* band */
+.band{background:var(--band);padding:72px 0;margin-top:20px}
+.band-inner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
+.band h2{font-family:var(--display);font-size:clamp(32px,5vw,56px);line-height:1.05;letter-spacing:-.04em;margin:0 0 10px;color:var(--title2);font-weight:650}
+.band h2 strong{color:var(--fg);font-weight:700}
+.band p{margin:0;color:var(--muted);max-width:28em}
+
+/* footer */
+.footer{padding:36px 0 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;color:var(--nav);font-size:11px;letter-spacing:.08em}
+.footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+.footer a:hover{color:var(--fg)}
+
+/* drawer */
+.backdrop{position:fixed;inset:0;background:rgba(17,17,17,.28);opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:80}
+.backdrop.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(840px,100%);background:#f7f7f7;z-index:90;transform:translateX(100%);transition:transform .32s ease;display:flex;flex-direction:column;box-shadow:none}
+.drawer.on{transform:translateX(0)}
+.drawer-bar{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line);flex-shrink:0;background:#f7f7f7}
+.icon-btn{border:0;background:transparent;cursor:pointer;font-size:14px;color:var(--muted);padding:6px 8px;border-radius:8px}
+.icon-btn:hover{color:var(--fg);background:#ececec}
+.crumbs{flex:1;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crumbs button{border:0;background:none;color:var(--muted);cursor:pointer;font:inherit;padding:0}
+.crumbs button:hover{color:var(--fg)}
+.drawer-body{overflow:auto;padding:28px 32px 80px;flex:1;-webkit-overflow-scrolling:touch}
+.lhero{padding-bottom:24px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+.lhero .ey{font-size:11px;letter-spacing:.16em;color:var(--nav);margin:0 0 10px}
+.lhero h2{font-family:var(--display);font-size:clamp(28px,4vw,46px);letter-spacing:-.035em;line-height:1.15;margin:0 0 10px}
+.lhero .lead{margin:0;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:11px;letter-spacing:.06em;color:var(--muted);background:#fff;border-radius:var(--pill);padding:4px 10px}
+.block{margin:0 0 28px}
+.block h3.bh{font-family:var(--display);font-size:20px;letter-spacing:-.02em;margin:0 0 10px}
+.prose p{margin:0 0 12px;color:#333}
+.prose ul,.prose ol{margin:0 0 12px;padding-left:1.2em;color:#333}
+.prose li{margin:0 0 6px}
+.prose h3{font-family:var(--display);font-size:18px;margin:18px 0 8px}
+.prose code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+.callout{background:#fff;border-radius:16px;padding:16px 18px}
+.callout .t{font-weight:650;margin:0 0 6px;font-family:var(--display)}
+.callout.warn{background:#f3f3f3}
+.callout.danger{background:#111;color:#fff}
+.callout.danger .t{color:#fff}
+.quote{font-family:var(--display);font-size:clamp(22px,2.6vw,30px);line-height:1.3;letter-spacing:-.03em;font-weight:600;margin:0}
+.quote cite{display:block;margin-top:12px;font-size:13px;color:var(--muted);font-style:normal;font-weight:500;letter-spacing:0}
+.steps{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+.step-row{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);cursor:default;background:none;border-left:0;border-right:0;text-align:left;width:100%;color:inherit;font:inherit}
+.step-row.clicky{cursor:pointer}
+.step-row .n{font-family:var(--display);font-size:22px;font-weight:650;letter-spacing:-.03em}
+.step-row h4{margin:0 0 4px;font-size:16px}
+.step-row p{margin:0;color:var(--muted);font-size:14px}
+.d-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.d-card{background:#fff;border-radius:16px;padding:16px;text-align:left;border:0;width:100%;color:inherit;font:inherit;cursor:default}
+.d-card.clicky{cursor:pointer}
+.d-card.clicky:hover{background:#ececec}
+.d-card h4{margin:0 0 6px;font-size:15px}
+.d-card p{margin:0;color:var(--muted);font-size:13.5px}
+.table-wrap{overflow-x:auto;max-width:100%}
+table.d-table{width:100%;border-collapse:collapse;font-size:14px;min-width:280px}
+table.d-table th,table.d-table td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+table.d-table th{color:var(--muted);font-weight:500;font-size:12px;letter-spacing:.06em}
+table.d-table tr.clicky{cursor:pointer}
+table.d-table tr.clicky:hover td{background:#fff}
+.codebox{background:#111;color:#f3f3f3;border-radius:16px;padding:16px 16px 18px;position:relative}
+.codebox .lab{display:flex;justify-content:space-between;align-items:center;color:#9a9a9a;font-size:11px;letter-spacing:.08em;margin-bottom:10px}
+.codebox pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.55;color:#f3f3f3}
+.codebox button{border:1px solid #444;background:transparent;color:#ddd;border-radius:var(--pill);padding:3px 10px;cursor:pointer;font-size:11px}
+.acc{border-top:1px solid var(--line)}
+.acc-item{border-bottom:1px solid var(--line)}
+.acc-item button{width:100%;text-align:left;background:none;border:0;padding:14px 0;font:inherit;font-weight:600;cursor:pointer}
+.acc-item .acc-body{display:none;padding:0 0 14px;color:#333}
+.acc-item.on .acc-body{display:block}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{border:1px solid var(--btn-bd);background:#fff;border-radius:var(--pill);padding:6px 12px;cursor:pointer;font-size:13px;color:var(--muted)}
+.tabs button.on{background:var(--fg);color:#fff;border-color:var(--fg)}
+.links a,.links button{display:block;width:100%;text-align:left;background:#fff;border:0;border-radius:16px;padding:14px 16px;margin:0 0 8px;cursor:pointer;font:inherit;color:inherit}
+.links a strong,.links button strong{display:block;font-size:15px}
+.links a span,.links button span{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.timeline{border-left:1px solid var(--line);margin-left:8px;padding-left:20px}
+.tl{margin:0 0 18px;position:relative}
+.tl::before{content:"";position:absolute;left:-24px;top:6px;width:7px;height:7px;border-radius:50%;background:var(--fg)}
+.tl .d{font-size:12px;color:var(--title2);letter-spacing:.06em}
+.tl h4{margin:2px 0 4px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:36px;flex-wrap:wrap}
+.pager button{border:1px solid var(--btn-bd);background:#fff;border-radius:var(--pill);padding:8px 14px;cursor:pointer;font-size:13px}
+
+.tree{font-size:14px}
+.tree ul{margin:6px 0 6px 16px;padding:0;list-style:none;border-left:1px solid var(--line)}
+.tree li{padding:3px 0 3px 14px}
+.tree button{border:0;background:none;color:var(--fg);cursor:pointer;font:inherit;padding:0;border-bottom:1px solid var(--line)}
+
+/* mobile */
+@media (max-width:860px){
+  .hero{padding:36px 0 48px}
+  .hero-grid,.feature{grid-template-columns:1fr;gap:28px}
+  .feature{padding:56px 0}
+  .feature.flip .media,.feature.flip .copy{order:unset}
+  .stats{grid-template-columns:repeat(2,1fr);gap:8px 0}
+  .stats div+div{border-left:0;padding-left:0}
+  .stats div{padding:16px 12px 8px 0;border-top:0}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .hw-grid{grid-template-columns:1fr}
+  .compare{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:1fr auto; }
+  .bar-row span{grid-column:1/-1}
+  .drawer-body{padding:22px 20px 72px}
+  .words{min-height:0}
+}
+@media (max-width:640px){
+  .hero h1{font-size:clamp(40px,12vw,56px)}
+  .cell{flex:1 1 46%}
+}
+
+.split-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:860px){.split-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">白亮 AI 学习</a>
+    <ul class="nav-links">
+      <li><a href="#learned">学到了</a></li>
+      <li><a href="#hard">难点</a></li>
+      <li><a href="#hut">小屋</a></li>
+      <li><a href="#tools">工具</a></li>
+      <li><a href="#list">清单</a></li>
+    </ul>
+    <span class="nav-mark" aria-hidden="true">白</span>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">白亮 AI 学习 · 第一天笔记</p>
+        <h1>水球泡老师<br><span>有话说</span></h1>
+        <div class="cta-row">
+          <a class="pill solid" href="#learned">看今天三块 <span class="arr">→</span></a>
+          <a class="pill" href="#hut">小屋实践</a>
+        </div>
+      </div>
+      <div class="words" aria-label="水球泡老师有话说">
+        <div class="word"><b>01</b><p>习惯用电脑工作，再爱上 AI。</p></div>
+        <div class="word"><b>02</b><p>如果你想学习，无论想学什么，跟 AI 学。</p></div>
+        <div class="word"><b>03</b><p>不光要改 AI，关键要改自己。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:24px">
+    <div class="stats">
+      <div data-open="learned" style="cursor:pointer"><b>01</b><span>学到了什么</span></div>
+      <div data-open="hardships" style="cursor:pointer"><b>02</b><span>难点与解决</span></div>
+      <div data-open="hut-practice" style="cursor:pointer"><b>03</b><span>小屋实践</span></div>
+      <div data-open="tools-8" style="cursor:pointer"><b>8<small>款</small></b><span>要装的工具</span></div>
+    </div>
+  </section>
+
+  <!-- 01 学到了什么 -->
+  <section id="learned" class="feature wrap">
+    <div class="media pad-lg">
+      <div class="d-cards">
+        <button class="d-card clicky" data-open="tools-types"><h4>工具类型</h4><p>对话学习、通义听悟、联网工具、环境工具；还有 Memory 与 Obsidian。</p></button>
+        <button class="d-card clicky" data-open="knowledge"><h4>知识点</h4><p>先电脑后 AI，不迷信工具，品味和验收，Prompt、Skill、Markdown、HTML。</p></button>
+        <button class="d-card clicky" data-open="flows"><h4>关键流程</h4><p>装网两件事分开；建 Bot 最小流程；三轮对话一定要测。</p></button>
+        <button class="d-card clicky" data-open="bot-types"><h4>Bot 类型</h4><p>总管、日报、名词解释、额度管家、陪读、生图、定时任务。</p></button>
+      </div>
+    </div>
+    <div class="copy">
+      <div class="num">01</div>
+      <h2>我们学到了<br>什么。</h2>
+      <p class="lead">先把今天学到的东西分成四层：用什么工具、记住什么道理、按什么流程做、Bot 能分成哪几类。工具到了瓶颈，拉开差距的是你自己。</p>
+      <a class="more" data-open="learned">打开这一整块 →</a>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;padding-bottom:40px">
+    <div class="wrap">
+      <h2>工具、知识、流程，再往下看。</h2>
+      <p class="sec-lead">首页只留结论。步骤、Prompt 和术语都在详情里。</p>
+      <div class="grid-4">
+        <button class="tile" data-open="learn-course"><div class="glyph">对话</div><h3>DeepSeek 等</h3><p>DeepSeek、Workbody、豆包</p></button>
+        <button class="tile" data-open="tingwu"><div class="glyph">录音</div><h3>通义听悟</h3><p>每天三场，边录边转</p></button>
+        <button class="tile" data-open="provider"><div class="glyph">联网</div><h3>爱坤 + FI Plug</h3><p>钥匙是订阅地址</p></button>
+        <button class="tile" data-open="prompt-def"><div class="glyph">说法</div><h3>Prompt</h3><p>我是谁 + 想干什么 + 具体做什么</p></button>
+        <button class="tile" data-open="daily-bot"><div class="glyph">流程</div><h3>三轮对话</h3><p>圈范围、定格式、验货</p></button>
+        <button class="tile" data-open="record-skill"><div class="glyph">Skill</div><h3>录屏教 Bot</h3><p>总结成步骤，一定要测</p></button>
+        <button class="tile" data-open="manager-bot"><div class="glyph">总管</div><h3>总管 Bot</h3><p>任务只发给带星标的它</p></button>
+        <button class="tile" data-open="terms"><div class="glyph">词</div><h3>名词口袋</h3><p>先听一句，再看解释</p></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 难点 -->
+  <section id="hard" class="feature flip wrap">
+    <div class="media pad-lg">
+      <div class="compare">
+        <article>
+          <h3>常见卡点</h3>
+          <ul>
+            <li>不会用电脑</li>
+            <li>国外工具打不开</li>
+            <li>事后转写耗 token</li>
+            <li>AI 说好了就算了</li>
+            <li>直接拿 AI 味回客户</li>
+          </ul>
+        </article>
+        <article class="hi">
+          <h3>课上怎么过</h3>
+          <ul>
+            <li>先把电脑用起来</li>
+            <li>分清服务商和客户端</li>
+            <li>课前打开通义听悟</li>
+            <li>必须自己看到结果</li>
+            <li>用对比和验收来改</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+    <div class="copy">
+      <div class="num">02</div>
+      <h2>遇到了什么难点，<br>解决了什么。</h2>
+      <p class="lead">最大的门槛其实不是模型，是电脑。钥匙是订阅地址，不是客户端长什么样。AI 说「好了」不算数；额度要每天看；云电脑不要发微信。</p>
+      <a class="more" data-open="hardships">逐条看难点和办法 →</a>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;padding-bottom:40px">
+    <div class="wrap">
+      <h2>几个最容易踩的坑。</h2>
+      <p class="sec-lead">点开看笔记里的原句和对应步骤。</p>
+      <div class="hw-grid">
+        <button class="hw" data-open="why-blocked"><b>联网</b><h3>工具打不开</h3><p>分清服务商和客户端；FI Plug 在「隐私与安全」里允许；机房 IP 可能让 Claude 封号。</p></button>
+        <button class="hw" data-open="tingwu"><b>录音</b><h3>别事后转写</h3><p>课前打开通义听悟，边录边转。事后整场转写会消耗大量 token。</p></button>
+        <button class="hw" data-open="cloud-pc"><b>云电脑</b><h3>能后台，别发微信</h3><p>不干扰本机，但不要让它发微信；登录常常需要人接手。</p></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 小屋实践 -->
+  <section id="hut" class="feature wrap">
+    <div class="media pad-lg">
+      <div class="flow" aria-label="已经建好的两个 Bot">
+        <div class="step" data-open="hot-songs-bot" style="cursor:pointer"><b>01</b><p>每日华语热歌盘点</p></div>
+        <div class="arrow">→</div>
+        <div class="step" data-open="playlist-guide" style="cursor:pointer"><b>02</b><p>民谣歌手歌单指南</p></div>
+      </div>
+      <p class="caption">这是你已经建好的两个 Bot。分到「小屋」分组并置顶，各做一件真事，看到结果才算跑通。</p>
+    </div>
+    <div class="copy">
+      <div class="num">03</div>
+      <h2>回到小屋之后，<br>先做这一组。</h2>
+      <a class="more" data-open="hut-practice">看这两个 Bot 怎么用 →</a>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" id="tools">
+    <div class="wrap">
+      <h2>第一天要装的 8 款工具。</h2>
+      <p class="sec-lead">对着这组卡片装即可。点开看安装和用法。</p>
+      <div class="grid-4">
+        <button class="tile" data-open="tingwu"><div class="glyph">01</div><h3>通义听悟</h3><p>语音转文字，每天三场</p></button>
+        <button class="tile" data-open="learn-course"><div class="glyph">02</div><h3>DeepSeek 等</h3><p>DeepSeek、Workbody、豆包</p></button>
+        <button class="tile" data-open="provider"><div class="glyph">03</div><h3>联网工具</h3><p>爱坤、FI Plug、小火箭</p></button>
+        <button class="tile" data-open="chrome"><div class="glyph">04</div><h3>Chrome</h3><p>设为默认浏览器</p></button>
+        <button class="tile" data-open="provider"><div class="glyph">05</div><h3>163 邮箱</h3><p>按需申请</p></button>
+        <button class="tile" data-open="translate"><div class="glyph">06</div><h3>沉浸式翻译</h3><p>网页和视频字幕</p></button>
+        <button class="tile" data-open="screenshot"><div class="glyph">07</div><h3>截图工具</h3><p>课程推荐，Ctrl + 1</p></button>
+        <button class="tile" data-open="wechat-ime"><div class="glyph">08</div><h3>微信输入法</h3><p>长 Prompt 用语音说</p></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" id="list">
+    <div class="wrap">
+      <h2>今天要做的事。</h2>
+      <p class="sec-lead">一格一件，点开看原句。共 23 项，从听课纪律到作业分享。</p>
+      <div class="waffle">
+        <button class="cell" data-open="tingwu"><small>听课纪律</small><strong>听悟三场</strong></button>
+        <button class="cell" data-open="schedule"><small>听课纪律</small><strong>三条纪律</strong></button>
+        <button class="cell" data-open="prompt-10q"><small>听课纪律</small><strong>10 问出课</strong></button>
+        <button class="cell" data-open="provider"><small>网络客户端</small><strong>买一个月</strong></button>
+        <button class="cell" data-open="subscribe-save"><small>网络客户端</small><strong>存订阅地址</strong></button>
+        <button class="cell" data-open="fiplug"><small>网络客户端</small><strong>安装 FI Plug</strong></button>
+        <button class="cell" data-open="modes-nodes"><small>网络客户端</small><strong>规则+美国</strong></button>
+        <button class="cell" data-open="phone-setup"><small>网络客户端</small><strong>手机联网</strong></button>
+        <button class="cell" data-open="chrome"><small>下午环境</small><strong>装 Chrome</strong></button>
+        <button class="cell" data-open="translate"><small>下午环境</small><strong>沉浸式翻译</strong></button>
+        <button class="cell" data-open="wechat-ime"><small>下午环境</small><strong>微信输入法</strong></button>
+        <button class="cell" data-open="screenshot"><small>下午环境</small><strong>Ctrl + 1</strong></button>
+        <button class="cell" data-open="daily-bot"><small>Bot 实践</small><strong>8 点日报</strong></button>
+        <button class="cell" data-open="group-pin"><small>Bot 实践</small><strong>分组置顶</strong></button>
+        <button class="cell" data-open="devices"><small>Bot 实践</small><strong>手机 Grok</strong></button>
+        <button class="cell" data-open="cloud-pc"><small>Bot 实践</small><strong>云电脑练习</strong></button>
+        <button class="cell" data-open="record-skill"><small>Bot 实践</small><strong>教它重复事</strong></button>
+        <button class="cell" data-open="quota"><small>Bot 实践</small><strong>看额度</strong></button>
+        <button class="cell" data-open="devices"><small>Bot 实践</small><strong>Mac 不关机</strong></button>
+        <button class="cell" data-open="hw1"><small>作业分享</small><strong>作业一</strong></button>
+        <button class="cell" data-open="hw2"><small>作业分享</small><strong>作业二</strong></button>
+        <button class="cell" data-open="hw3"><small>作业分享</small><strong>作业三</strong></button>
+        <button class="cell" data-open="share-bot"><small>作业分享</small><strong>副本和投稿</strong></button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<section class="band">
+  <div class="wrap band-inner">
+    <div>
+      <h2>今晚先把<br><strong>这两个 Bot 用起来。</strong></h2>
+      <p>每日华语热歌盘点、民谣歌手歌单指南。把它们分到「小屋」分组并置顶，看一期热歌报告，或按场次出一份能唱的歌单，看到结果才算跑通。</p>
+    </div>
+    <div class="cta-row">
+      <a class="pill solid" data-open="hut-practice">小屋实践 <span class="arr">→</span></a>
+      <a class="pill" data-open="prompts-pack">复制 Prompt</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer wrap">
+  <div>根据今日课堂笔记整理 · 口语化汇总 · 2026-11-30</div>
+  <nav>
+    <a href="#top">回到顶部</a>
+    <a href="javascript:void 0" data-open="learned">学到了什么</a>
+    <a href="javascript:void 0" data-open="hardships">难点与解决</a>
+    <a href="javascript:void 0" data-open="hut-practice">小屋实践</a>
+    <a href="javascript:void 0" data-open="terms">名词口袋</a>
+    <a href="#list">行动清单</a>
+  </nav>
+</footer>
+
+<div class="backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-label="详情">
+  <div class="drawer-bar">
+    <button class="icon-btn" id="drawer-back" type="button">← 返回</button>
+    <div class="crumbs" id="crumbs"></div>
+    <button class="icon-btn" id="drawer-close" type="button">关闭</button>
+  </div>
+  <div class="drawer-body" id="drawer-body"></div>
+</aside>
+
+<script>
+window.PAGE = {"title": "白亮 AI 学习第一天笔记", "brand": "白亮 AI 学习", "mode": "light", "sectionNumbers": true, "style": {"preset": "celadon", "font": "sans-serif", "hero": "left", "heading": "rule", "cards": "open", "motion": "calm", "ornament": ["mountains", "wash"], "particles": "none", "texture": "paper", "corners": "square", "density": "airy", "seal": "第一天", "mark": "白", "sectionOrnaments": true}, "css": ".vp-hero .vp-sub{font-family:var(--serif);font-size:clamp(20px,2.5vw,30px);color:var(--fg);line-height:1.85;max-width:22em;margin:28px 0 34px;letter-spacing:.03em}.vp-hero .vp-h1{font-size:clamp(36px,5.6vw,72px);margin-bottom:8px}.vp-hero .vp-kicker{margin-bottom:18px}.vp-hero .vp-meta{margin-top:8px}", "glossary": {"AI": "人工智能。你给它下指令，它帮你干活，干得好不好要你自己验收。", "后 AI 时代": "社会生产方式被 AI 改造完之后的阶段，课上判断大约在 2026～2029 年到来。", "Bot": "专门干某一类活的 AI 助手，一次把任务交代清楚，以后反复用。", "Prompt": "你发给 AI 的全部信息，不只是一句问题，还包括资料、文章、图片和要求。", "Memory": "AI 的记忆功能，会记住你的习惯、喜好和你纠正过它的地方，越用越懂你。", "Obsidian": "把资料存在本地、供 AI 调用的工具。结构化思考，能生成关系图，不联网，反应快。", "大模型": "AI 背后的「大脑」，用海量文字训练出来。你用的聊天软件，背后都是某个大模型在干活。", "token": "AI 读字和写字的计费单位。你发给它的字和它回你的字都要算。", "音字同步": "录音和转出来的文字一一对上，点某段文字就能听到老师原话。", "节点": "服务商放在不同地方的中转站服务器。选的节点不同，速度和能打开的网站也不同。", "机房 IP": "机房服务器的网络地址，往往成千上万人共用一个，容易被网站视为可疑。", "家庭宽带": "看起来像普通家庭用户的网络出口，比机房 IP 更不容易被拦。本课暂时用不到。", "订阅地址": "服务商给你的专属配置链接。谁拿到谁就能用你买的网络，只存在自己的备忘录里。", "VPN": "把上网请求包装后再送出去的技术。课上讲：经海外节点代为访问。", "防火墙": "守在网络出口的检查关卡，按名单拦下不让访问的网站。", "程序坞": "苹果电脑屏幕最下方那一排常用软件图标，也叫 Dock。", "规则模式": "默认模式：国内软件走国内，国外产品和 AI 自动走代理，可一直开着。", "全局模式": "所有流量都走代理。", "直连模式": "所有流量都不走代理，相当于关掉代理。", "延迟": "请求从发出到收到回应要等多久。数字越小越好，绿色表示能用。", "系统代理": "让整台电脑网络交给客户端去管的总开关。没开就等于没走代理。", "虚拟网卡": "模拟一块网卡，把不服管控的后台程序也接管过来。本课一般可关。", "插件": "装进浏览器里的小功能，也叫扩展程序。跟着谷歌账号走，换电脑不用重装。", "开发者模式": "打开后可安装不是商店里的插件。本次只装商店插件，开不开都可以。", "例行任务": "给 Bot 设定的定时任务，到点自动执行。可查看、改时间或关闭。", "开源": "把模型或代码公开放出来，谁都可以下载、使用、修改。", "Agent": "能替你动手做事的 AI，不只是陪你聊天，还能搜资料、整理内容、在电脑上操作。", "云电脑": "放在网上的一台电脑。本课每人一台，硬件在美国服务器，8G 运行内存，操作会卡。", "运行内存": "电脑干活时临时存放正在处理内容的空间。云电脑是 8G，所以会卡。", "Skill": "一套写好的使用说明书。任务对得上时，Agent 就拿出来照着做，不用每次重教。", "总管 Bot": "默认排在最上面、右边带星标的 Bot。任务交给它，由它分派给子 Bot。", "子 Bot": "总管之外各管一摊事的 Bot，比如名词解释 Bot、AI 日报 Bot。", "置顶": "把常用 Bot 固定在列表最上面，不会被挤下去。", "周用量": "按周计算的使用额度，会定期重置，一个月有 4 次重置机会。", "Markdown": "用简单符号标出层次的文字写法，简称 MD。AI 最熟悉这种形式。", "HTML": "网页文件，后缀是 .html，用浏览器直接打开。本课每天作业都用这个形式上传。", "成绩报告": "做完 Bot 出的题以后，由 AI 判断对错并生成的结果汇总。作业二只看这份报告。", "副本": "把你的 Bot 复制出一份。别人点开分享链接后，会加入他自己的左侧栏。", "模板": "公开出去、供别人直接拿来用的现成 Bot。点「创建副本」生成的就是公开模板。", "密钥": "每位学员一个的专用字符，用来限定只有本班学员能发布。"}, "hero": {"kicker": "白亮 AI 学习 · 第一天笔记", "title": "水球泡老师\n有话说", "subtitle": "1. 习惯用电脑工作，再爱上 AI。\n2. 如果你想学习，无论想学什么，跟 AI 学。\n3. 不光要改 AI，关键要改自己。", "meta": ["北京", "第一天", "七节课"], "cta": [{"label": "看今日笔记", "href": "#s-today"}, {"label": "三项作业", "href": "#s-hw"}], "ornament": ["mountains", "wash"], "seal": "第一天"}, "sections": [{"id": "s-today", "nav": "今日", "eyebrow": "01 · TODAY", "title": "今天就走这一遍", "lead": "先听老师这三句，再按下面这条路走完：想明白、把环境搭好、做出第一个 Bot，晚上把作业交掉。", "blocks": [{"type": "stats", "items": [{"value": "7", "unit": "节", "label": "今天的课", "note": "从认知到作业"}, {"value": "8", "unit": "款", "label": "要装的工具", "note": "听悟到截图", "open": "tools-8"}, {"value": "3", "unit": "场", "label": "每天的录音", "note": "上午、下午、晚上", "open": "tingwu"}, {"value": "3", "unit": "项", "label": "今晚的作业", "note": "笔记、考核、Bot 团队", "open": "hw-all"}]}, {"type": "mindmap", "collapse": 3, "title": "第一天怎么串起来", "root": {"label": "第一天", "children": [{"label": "先改自己", "text": "电脑是门槛，差距不在模型", "open": "post-ai", "children": ["问我 10 个问题", "Memory 和 Obsidian", "品味和验收"]}, {"label": "把课听全", "text": "守约定，把录音录全", "open": "tingwu", "children": ["三条纪律", "通义听悟", "八款工具"]}, {"label": "把环境搭好", "text": "买的是网，钥匙自己存", "open": "provider", "children": ["服务商和订阅地址", "FI Plug 和手机", "Chrome 和翻译", "输入法和截图"]}, {"label": "做出第一个 Bot", "text": "三轮对话，见到结果才算", "open": "daily-bot", "children": ["每天 8 点 AI 日报", "名词解释 Bot", "录屏教成 Skill", "总管和子 Bot"]}, {"label": "今晚交作业", "text": "HTML、考核、Bot 团队", "open": "hw-all", "children": ["网页笔记", "20 道题", "至少 3 个新 Bot"]}]}}, {"type": "callout", "tone": "key", "title": "今天先记住这一句", "text": "先习惯用电脑工作，再谈 AI。工具到了瓶颈，拉开差距的是你自己。作业当天交，视觉效果也计分。"}]}, {"id": "s-mind", "nav": "认知", "eyebrow": "02 · MIND", "title": "先会电脑，再谈 AI", "lead": "现在不学，生活不会立刻怎样。可最大的门槛不是模型，是电脑。先会办公，再学 AI。", "tone": "alt", "blocks": [{"type": "scrolly", "side": "right", "steps": [{"title": "现在学，不会立刻怎样", "text": "学得慢不如不学：下一个版本会更简单、更便宜。目前产出变多，收入未必增加，因为社会还在用计件、8 小时工作制、项目合同制，没为 AI 的生产力爆发做好准备。有一条技术规律：人类总是高估 2 年之内某项技术对世界的改动，又低估 10 年对整个世界的改动。", "show": {"type": "text", "size": "lg", "text": "人类总是高估 2 年之内的改动，又低估 10 年的改动。"}}, {"title": "最大门槛是电脑", "text": "AI 的全部能力目前锁在电脑上，不会用电脑就用不上 AI。先学会电脑办公，再谈 AI。冲击最大的是电脑操作员：以前半年做出的大方案，现在两到三天就能搞定。后 AI 时代预计在 2026～2029 年到来——生产和社会运行不再需要人，人只享受结果。转型完成后，必须会用 AI。", "show": {"type": "callout", "tone": "warn", "title": "先过电脑这道关", "text": "不会用电脑，就用不上 AI。先把电脑用起来，再谈模型和会员。"}}, {"title": "先问自己 10 个问题", "text": "做一个长期的 Bot，例如「心理学研究」Bot，用来系统学习。可用工具：DeepSeek、Workbody、豆包。发一段 Prompt，让 AI 问你 10 个问题，再按你的回答做课程。它会追问原因、目标程度、学习时长、如何量化、投入多少经费。之后不懂的就截图发给它，让它找资料、出测试题、做监督计划和防懒措施。", "show": {"type": "steps", "items": [{"title": "发 Prompt", "text": "让它问你 10 个问题，确定学什么、怎么学、学到什么程度。", "open": "prompt-10q"}, {"title": "答完即出课", "text": "它按你的回答做课程。"}, {"title": "截图继续问", "text": "让它找资料、出题、做监督和防懒计划。"}]}}, {"title": "工具到头，比的是自己", "text": "不靠死磕 AI，也不靠不停换更强的模型、开新会员、找「神 Prompt」。让 AI 帮你梳理 Prompt、拆解业务，先把自己练到能驾驭工具。工具到瓶颈后，区分结果的是你自己的能力；同一版本的 AI，结果可以差很多。代码交给 AI，关键是清楚要做什么。", "show": {"type": "compare", "vs": true, "columns": [{"title": "迷信工具", "subtitle": "这条路走不通", "items": ["死磕模型", "不停换更强的", "开新会员", "找「神 Prompt」", "- 到头来差距不在这儿"]}, {"title": "改造自己", "subtitle": "今天要走的路", "badge": "记住", "highlight": true, "items": ["让 AI 帮你拆业务", "先练到能驾驭工具", "清楚要做什么", "结果自己会验收"]}]}}]}, {"type": "cards", "columns": 3, "items": [{"icon": "brain", "title": "Memory", "text": "记住你的习惯和反馈，越用越好用。", "open": "memory-obsidian"}, {"icon": "book", "title": "Obsidian", "text": "资料存本地给 AI 用，不必自己天天打开。", "open": "memory-obsidian"}, {"icon": "star", "title": "品味定价值", "text": "价值在于谁来验收。只用现成答案，更容易被代替。", "highlight": true, "open": "taste"}]}, {"type": "quote", "text": "心里守住最后一条线：我也很厉害。", "by": "课堂原话"}]}, {"id": "s-class", "nav": "开班", "eyebrow": "03 · CLASS", "title": "守约定，把三场录全", "lead": "全球约 75% 的人完全不用 AI。你会用顶尖模型、了解行业资讯，知道深度研究用在哪，目标是超越 99% 的人。", "blocks": [{"type": "chart", "chart": "bar", "title": "现在大家处在哪一层", "desc": "课上讲的大约比例，用来看清位置，不是精确普查。", "labels": ["完全不用 AI", "用过免费、没充过钱", "用过付费专业大模型"], "data": [75, 20, 0.3], "unit": "%", "highlight": 0}, {"type": "timeline", "direction": "vertical", "items": [{"date": "09:30～12:30", "title": "上午上课", "text": "9:30 不迟到，迟到扣分。", "tag": "上课", "open": "schedule"}, {"date": "12:30～14:00", "title": "午饭 / 午休", "tag": "休息"}, {"date": "14:00～17:30", "title": "下午上课", "tag": "上课"}, {"date": "17:30～19:30", "title": "晚饭 / 休息", "tag": "休息"}, {"date": "19:30～22:00", "title": "晚上上课", "tag": "上课"}, {"date": "22:00～24:00", "title": "晚自习", "text": "自由自习。", "tag": "自习"}]}, {"type": "table", "highlight": "具体工具", "columns": ["工具类别", "具体工具"], "rows": [{"工具类别": "语音转文字", "具体工具": "通义听悟", "open": "tingwu"}, {"工具类别": "AI 工具", "具体工具": "DeepSeek、Workbody、豆包", "open": "learn-course"}, {"工具类别": "联网工具", "具体工具": "服务商爱坤（IKUU）；电脑客户端 FI Plug；苹果手机小火箭（Shadowrocket）", "open": "provider"}, {"工具类别": "浏览器", "具体工具": "Chrome", "open": "chrome"}, {"工具类别": "邮箱（按需）", "具体工具": "163 邮箱", "open": "provider"}, {"工具类别": "翻译工具", "具体工具": "沉浸式翻译", "open": "translate"}, {"工具类别": "截图软件", "具体工具": "课程推荐的截图工具（培训页「截图与录屏」下载）", "open": "screenshot"}, {"工具类别": "语音输入法", "具体工具": "微信输入法", "open": "wechat-ime"}]}, {"type": "callout", "tone": "key", "title": "三条纪律，每天三场录音", "text": "9:30 不迟到、作业当天交、上课期间不聚餐喝酒。每次上课前打开[[通义听悟]]，上午、下午、晚上各录一场。不要事后让 AI 转写录音，会消耗大量 [[token]]。讲解时先听，老师说「做」再一起操作。要求就三个字：敢学、愿意学、会学。课程五部分：装软件 → 基础操作 → 进阶操作 → 实战带练 → 成果与作业。[看通义听悟怎么用](@tingwu)"}]}, {"id": "s-net", "nav": "网络", "eyebrow": "04 · NET", "title": "买的是网，钥匙自存", "lead": "服务商提供网络，客户端只是工具，两件事要分开记。真正的钥匙是订阅地址，只存在自己的备忘录里。", "tone": "alt", "blocks": [{"type": "cards", "columns": 3, "items": [{"icon": "globe", "title": "服务商", "text": "课堂推荐爱坤（IKUU），12 美元/月。已用四五年没跑路，速度中等。", "open": "provider"}, {"icon": "cpu", "title": "客户端", "text": "电脑用 FI Plug，苹果手机用小火箭。长得像，不代表是同一家网络。", "open": "fiplug"}, {"icon": "key", "title": "订阅地址", "text": "这才是钥匙。谁有这个地址，谁就能用你的网络，绝不外传。", "highlight": true, "open": "subscribe-save"}]}, {"type": "steps", "items": [{"title": "注册并买一个月", "text": "手机号或邮箱注册，进商店先买一个月。支付时务必关掉自动续费。", "open": "provider"}, {"title": "把订阅地址存好", "text": "在服务商首页往下翻，右下角找 Clash 订阅链接，粘进备忘录，备注「VPN 订阅地址」。", "open": "subscribe-save"}, {"title": "安装 FI Plug", "text": "培训页下载 .dmg，拖进程序文件夹。打不开就到「隐私与安全」里点「仍然要打开」。", "open": "fiplug"}]}, {"type": "accordion", "openFirst": false, "items": [{"q": "为什么有些 AI 工具打不开？", "a": "国内访问受限（如 Google、Codex、Gemini、Claude），或国外服务不对国内开放。课上讲的原理：经海外[[节点]]代为访问。Grok 例外：节点里有香港节点时，可直接用香港节点访问。选日常节点时，不选香港节点（谷歌、Claude 仍可能限制），优先选美国节点。[看更完整的说明](@why-blocked)"}, {"q": "机房 IP 会有什么影响？", "a": "中转站网络多从亚马逊或大企业批量购买服务器，成千上万人共用同一[[机房 IP]]，容易被识别：多弹验证码、注册付款反复验证；部分网站视频不给放、信息比别人少。贵一点可能质量更高，便宜不一定差，取决于同机房里有没有批量操作的人。Claude 见到机房 IP 可能封号；需要时再用[[家庭宽带]]方案。家庭宽带最便宜也要 40 块钱以上一个月，目前用不到。[看这一条的说明](@datacenter-ip)"}]}, {"type": "callout", "tone": "warn", "title": "两件必须记住的事", "text": "买一个月即可，支付时务必关掉自动续费。订阅地址只存在自己的备忘录里，绝不外传。原来的网络完全没问题可以不换；为保持网络统一，建议统一换。"}]}, {"id": "s-env", "nav": "环境", "eyebrow": "05 · SETUP", "title": "工具就位，话说清楚", "lead": "手机、浏览器、翻译、输入法、截图，下午把这些装好。跟 AI 说话时，输入的全部信息都叫 Prompt，不叫「提问」。", "blocks": [{"type": "text", "size": "lg", "text": "跟 AI 对话时输入的全部信息统称 [[Prompt]]（提示词）。本质是用文字引导 AI 推测下一个字，是引导的过程，不是问答的过程。效果不好，先查 Prompt。[看完整解释和用法](@prompt-def)"}, {"type": "cards", "columns": 3, "items": [{"icon": "phone", "title": "手机也要连", "text": "苹果用小火箭，向助教领海外 ID。安卓走谷歌商店。", "open": "phone-setup"}, {"icon": "globe", "title": "规则模式", "text": "默认用它，系统代理必须打开。节点优先选美国，测延迟，绿色可用。", "open": "modes-nodes"}, {"icon": "search", "title": "Chrome", "text": "装好并设为默认。谷歌账号能登录 99% 以上的国外软件。", "open": "chrome"}, {"icon": "book", "title": "沉浸式翻译", "text": "免费插件，钉到工具栏。默认用谷歌翻译，可译网页和视频字幕。", "open": "translate"}, {"icon": "chat", "title": "微信输入法", "text": "语音转文字后自动总结、排版、纠错。长 Prompt 用语音说。", "open": "wechat-ime"}, {"icon": "camera", "title": "截图指给它看", "text": "课程工具快捷键是 Ctrl + 1。说不明白的，截图告诉 AI 问题在哪。", "open": "screenshot"}]}, {"type": "quote", "text": "浏览器进国外工具，翻译读原文，语音说长 Prompt，截图把问题指给 AI 看。", "by": "我的理解"}]}, {"id": "s-bot", "nav": "Bot", "eyebrow": "06 · BOT", "title": "见到结果，才算做成", "lead": "先做每天 8 点的 AI 日报，再学怎么录屏教 Bot、用总管分派任务。AI 说「好了」不算数，必须看到结果。", "tone": "alt", "blocks": [{"type": "flow", "ends": true, "items": [{"title": "先圈范围", "text": "找微信公众号和 X 上活跃的 AI 博主", "arrow": "第一轮", "open": "prompt-sources"}, {"title": "再定格式", "text": "每天北京时间 8 点推送「AI 日报」", "arrow": "第二轮", "open": "prompt-digest", "highlight": true}, {"title": "最后验货", "text": "说「测一下」，核对标题、分隔和来源", "arrow": "第三轮"}, {"title": "见到结果", "text": "AI 说「好了」不算数"}]}, {"type": "graph", "height": 540, "nodes": [{"id": "manager", "label": "总管 Bot", "group": "总管", "center": true, "text": "默认在最上面，右边带星标。任务交给它，由它判断分给谁。", "open": "manager-bot"}, {"id": "daily", "label": "AI 日报", "group": "子 Bot", "text": "每天 8 点推送行业资讯。", "open": "daily-bot"}, {"id": "explain", "label": "名词解释", "group": "子 Bot", "text": "先讲故事，再把概念说清，300 字以内。", "open": "explain-bot"}, {"id": "quota", "label": "额度管家", "group": "子 Bot", "text": "提醒消耗速度，该省就省，该用就用。", "open": "quota"}, {"id": "reader", "label": "陪读小助手", "group": "子 Bot", "text": "把课堂录音和笔记整理成复习稿。", "open": "reader-bot"}, {"id": "image", "label": "生图 Bot", "group": "子 Bot", "text": "按设定好的风格给新 Bot 换头像。", "open": "avatar"}, {"id": "skill", "label": "Skill", "group": "方法", "text": "写好的使用说明书，对得上就拿出来用。", "open": "record-skill"}, {"id": "cloud", "label": "云电脑", "group": "方法", "text": "在线电脑，硬件在美国，8G 内存，操作会卡。", "open": "cloud-pc"}, {"id": "routine", "label": "例行任务", "group": "方法", "text": "到点自动执行。周末默认也推送。", "open": "daily-bot"}, {"id": "pin", "label": "分组置顶", "group": "方法", "text": "常用的固定在上面，其余按最近发言排。", "open": "group-pin"}], "links": [["manager", "daily", "分派"], ["manager", "explain", "分派"], ["manager", "quota", "分派"], ["manager", "reader", "分派"], ["manager", "image", "换头像"], ["cloud", "skill", "录屏总结"], ["skill", "routine", "设定时"], ["pin", "manager", "星标置顶"], ["daily", "routine", "每天 8 点"]]}, {"type": "cards", "columns": 3, "items": [{"icon": "chat", "title": "AI 资讯日报", "text": "三轮对话：圈范围、定格式、测一遍。", "open": "daily-bot"}, {"icon": "book", "title": "名词解释 Bot", "text": "先讲故事，再补解释，不「套娃」。", "open": "explain-bot"}, {"icon": "play", "title": "录屏做成 Skill", "text": "云电脑里录一遍，总结成步骤，一定要测。", "open": "record-skill"}, {"icon": "users", "title": "总管来分派", "text": "不用挨个发给子 Bot，只发给带星标的总管。", "open": "manager-bot"}, {"icon": "clock", "title": "额度要天天看", "text": "周用量一个月重置 4 次，可建额度管家提醒。", "open": "quota"}, {"icon": "doc", "title": "笔记交成 HTML", "text": "Markdown 让 AI 看清层次，作业用 HTML 上传。", "highlight": true, "open": "md-html"}]}, {"type": "callout", "tone": "tip", "title": "晚上先记住这几条", "text": "建 Bot 最小流程：新建 → 定头像、名字、颜色、基础信息 → 交代任务 → 测试。云电脑不干扰本机，可以在后台干 1～2 小时，但不要让它发微信聊天。Mac 设置成永不关机，使用时尽量插电。[看录屏和云电脑](@record-skill)"}]}, {"id": "s-hw", "nav": "作业", "eyebrow": "07 · WORK", "title": "三项作业，今晚交齐", "lead": "每天有固定作业，会打分。第二天上午、最晚中午公布分数和排名，排名含是否迟到、作业质量，还有 AI 评分。", "blocks": [{"type": "table", "highlight": "作业", "columns": ["作业", "要求"], "rows": [{"作业": "作业一：HTML 笔记", "要求": "用网页设计 Skill 包，加上录音转写和自己的笔记，生成 HTML 笔记；视觉效果也计分。", "open": "hw1"}, {"作业": "作业二：AI 考核", "要求": "让 Bot 学会出题 Skill，出 20 道题、每题 1 分；作答后生成成绩报告。占 20 分，只看成绩报告结果；需交题目和成绩报告。", "open": "hw2"}, {"作业": "作业三：Bot 团队", "要求": "自建至少 3 个全新的 Bot，说明各自做什么、为什么建、彼此的关系、能带来什么帮助；是否协作自己定。", "open": "hw3"}]}, {"type": "waffle", "caption": "一格 = 一件今天要做的事，点开看原句", "groups": ["听课纪律", "网络客户端", "下午环境", "Bot 实践", "作业分享"], "items": [{"label": "听悟三场", "group": "听课纪律", "text": "注册通义听悟，每天上午、下午、晚上各录一场，录前先给文件命名", "open": "tingwu"}, {"label": "三条纪律", "group": "听课纪律", "text": "遵守作息和三条纪律：9:30 不迟到、作业当天交、上课期间不聚餐喝酒", "open": "schedule"}, {"label": "10 问出课", "group": "听课纪律", "text": "下载 DeepSeek、Workbody、豆包，用「问我 10 个问题」Prompt 生成个人学习课程", "open": "prompt-10q"}, {"label": "买一个月", "group": "网络客户端", "text": "注册服务商并买一个月，支付时关闭自动续费", "open": "provider"}, {"label": "存订阅地址", "group": "网络客户端", "text": "把订阅地址存进备忘录，备注「VPN 订阅地址」，不外传", "open": "subscribe-save"}, {"label": "安装 FI Plug", "group": "网络客户端", "text": "安装 FI Plug，在「隐私与安全」里点「仍然要打开」", "open": "fiplug"}, {"label": "规则+美国", "group": "网络客户端", "text": "开规则模式和系统代理，选美国节点", "open": "modes-nodes"}, {"label": "手机联网", "group": "网络客户端", "text": "手机配置：苹果用海外 ID 下载小火箭；安卓用谷歌商店", "open": "phone-setup"}, {"label": "装 Chrome", "group": "下午环境", "text": "安装 Chrome，设为默认浏览器；电脑微信勾选「使用默认浏览器打开第三方网页」", "open": "chrome"}, {"label": "沉浸式翻译", "group": "下午环境", "text": "安装沉浸式翻译并钉到工具栏，试一次网页翻译和视频字幕", "open": "translate"}, {"label": "微信输入法", "group": "下午环境", "text": "安装微信输入法，开麦克风权限，设语音快捷键", "open": "wechat-ime"}, {"label": "Ctrl + 1", "group": "下午环境", "text": "安装截图工具，确认 Ctrl + 1 能截图和标注", "open": "screenshot"}, {"label": "8 点日报", "group": "Bot 实践", "text": "创建第一个 Bot，三轮对话完成每天 8 点 AI 日报，并让它测一次", "open": "daily-bot"}, {"label": "分组置顶", "group": "Bot 实践", "text": "给 Bot 分组，把以后必用的 Bot 置顶，给总管 Bot 发一条消息让它把需求传递给子 Bot", "open": "group-pin"}, {"label": "手机 Grok", "group": "Bot 实践", "text": "手机下载 Grok Bot 并登录同一账号：苹果用国外商店账号，安卓用 Google Play", "open": "devices"}, {"label": "云电脑练习", "group": "Bot 实践", "text": "让 Bot 操作云电脑完成一件事（不发微信聊天），约 20 分钟", "open": "cloud-pc"}, {"label": "教它重复事", "group": "Bot 实践", "text": "想一件平时重复做的事情，让 Bot 来操作", "open": "record-skill"}, {"label": "看额度", "group": "Bot 实践", "text": "每天查看额度用量，可建额度管家 Bot 提醒", "open": "quota"}, {"label": "Mac 不关机", "group": "Bot 实践", "text": "Mac 设置成永不关机，使用时插电", "open": "devices"}, {"label": "作业一", "group": "作业分享", "text": "用网页设计 Skill 包，加录音转写和笔记生成 HTML 笔记并上传", "open": "hw1"}, {"label": "作业二", "group": "作业分享", "text": "让 Bot 学出题 Skill，出 20 题作答，提交题目和成绩报告", "open": "hw2"}, {"label": "作业三", "group": "作业分享", "text": "自建至少 3 个全新 Bot，写清各自做什么、为什么建、关系和帮助", "open": "hw3"}, {"label": "副本和投稿", "group": "作业分享", "text": "把最认可的 Bot 创建副本分享，并投稿到公开平台，最少 2 个", "open": "share-bot"}]}, {"type": "steps", "items": [{"title": "分享：创建副本", "text": "右上角「分享」→ 选「创建副本」，生成公开模板，把链接发给别人。", "open": "share-bot"}, {"title": "投稿到公开平台", "text": "公开投稿 → 粘贴上传密钥 → 粘贴 Bot 链接 → 选颜色和头部装饰 → 上传并公开。每人最少传 2 个。", "open": "publish"}]}, {"type": "links", "items": [{"title": "三项作业怎么交", "text": "HTML 笔记、20 道题、至少 3 个新 Bot", "open": "hw-all"}, {"title": "今天能直接复制的 Prompt", "text": "10 个问题、找信息源、日报要求、名词解释、陪读助手", "open": "prompts-pack"}, {"title": "名词口袋", "text": "先听一句小故事，再看直白解释", "open": "terms"}]}]}], "pages": {"post-ai": {"kicker": "认知 · L2", "title": "电脑是门槛，后面必须会用", "lead": "AI 的能力目前锁在电脑上。后 AI 时代预计在 2026～2029 年到来，转型完成后必须会用。", "width": "md", "tags": ["电脑", "后 AI 时代"], "blocks": [{"type": "text", "text": "现在不学，生活不会立刻怎样。学得慢不如不学：下一个版本会更简单、更便宜。目前产出变多、收入未必增加，因为社会仍在用计件方式、8 小时工作制、项目合同制，没有为 AI 的生产力爆发做准备。\n\n技术规律：人类总是高估 2 年之内某项技术对世界的改动，又低估 10 年对整个世界的改动。"}, {"type": "callout", "tone": "key", "title": "最大门槛是电脑", "text": "AI 的全部能力目前锁在电脑上，不会用电脑就用不上 AI。先学会电脑办公，再谈 AI。冲击最大的是电脑操作员：以前半年做出的大方案，现在两到三天搞定。"}, {"type": "text", "text": "### 后 AI 时代\n\n生产和社会运行不再需要人，人只享受结果；预计在 2026～2029 年。转型完成后，必须会用 AI。"}, {"type": "links", "items": [{"title": "现在该怎么学", "text": "用「问我 10 个问题」给自己定制课程", "open": "learn-course"}, {"title": "这个词先听一句", "text": "后 AI 时代", "open": "term-post-ai"}]}], "next": "learn-course"}, "learn-course": {"kicker": "认知 · L2", "title": "先问自己 10 个问题", "lead": "做一个长期的 Bot，例如「心理学研究」Bot，用来系统学习。可用工具：DeepSeek、Workbody、豆包。", "width": "md", "tags": ["Prompt", "课程"], "blocks": [{"type": "text", "text": "发送下面这段 Prompt。AI 会追问：学的原因、目标程度、学习时长、如何量化、投入多少经费。回答完课程就会生成；之后不懂的截图发给它，让它找资料、出测试题、做监督计划、做防懒措施。"}, {"type": "code", "lang": "prompt", "label": "问我10个问题.prompt", "code": "你好，我想学 AI，你问我 10 个问题，帮我确定我想学什么，我想怎么学，我想学到什么程度，然后通过我回答的 10 个问题答案，帮我做一个课程。"}, {"type": "callout", "tone": "tip", "title": "本节还要记住", "text": "不迷信工具和模型，工具到瓶颈后，拉开差距的是自己的能力。重视 Memory 和 Obsidian，让 AI 越用越懂你。价值在于验收和品味，只用现成答案更容易被代替。[看调教方法和模型味道](@tools-mindset)"}], "prev": "post-ai", "next": "prompt-10q"}, "prompt-10q": {"kicker": "认知 · L3", "title": "这段 Prompt 直接用", "lead": "可直接复制。答完 10 个问题，课程就会生成。", "width": "sm", "tags": ["可复制"], "blocks": [{"type": "code", "lang": "prompt", "label": "问我10个问题.prompt", "code": "你好，我想学 AI，你问我 10 个问题，帮我确定我想学什么，我想怎么学，我想学到什么程度，然后通过我回答的 10 个问题答案，帮我做一个课程。"}, {"type": "text", "text": "它通常会追问这些：\n\n- 学的原因\n- 目标程度\n- 学习时长\n- 如何量化\n- 投入多少经费\n\n答完就让它做课。之后不懂的截图发给它，让它找资料、出测试题、做监督计划、做防懒措施。"}], "prev": "learn-course", "next": "tools-mindset"}, "tools-mindset": {"kicker": "认知 · L2", "title": "不迷信工具，改造自己", "lead": "同一版本的 AI，结果可以差很多。拉开差距的是你自己。", "width": "md", "blocks": [{"type": "compare", "vs": true, "columns": [{"title": "不要靠这些", "items": ["死磕 AI", "不停换更强的模型", "开新会员", "找「神 Prompt」"]}, {"title": "要做的是", "highlight": true, "badge": "改自己", "items": ["让 AI 帮你梳理 Prompt", "拆解业务", "先把自己练到能驾驭工具", "清楚要做什么，再把代码交给 AI"]}]}, {"type": "text", "text": "工具到瓶颈后，区分结果的是你自己的能力。直接拿去回客户会被看出来，不信「一键去 AI 味」。"}, {"type": "cards", "columns": 2, "items": [{"title": "调教四步", "text": "先写草稿，再对比感觉，然后才代写。", "open": "tune-ai"}, {"title": "各模型的味道", "text": "ChatGPT 防御性强；Gemini 爱恭维；Claude 有翻译腔。", "open": "models-flavor"}]}], "prev": "prompt-10q", "next": "tune-ai"}, "tune-ai": {"kicker": "认知 · L3", "title": "调教 AI 的四步", "lead": "先自己写一份，再让它找到你要的感觉。", "width": "sm", "blocks": [{"type": "steps", "items": [{"title": "让 AI 先写到草稿箱", "text": "先让它出一版，先别直接发出去。"}, {"title": "自己也写一份", "text": "写下你要的感觉和说法。"}, {"title": "让 AI 对比两份的不同", "text": "找到你要的感觉。"}, {"title": "再让它代写", "text": "这时它才比较知道你要什么。"}]}], "prev": "tools-mindset", "next": "models-flavor"}, "models-flavor": {"kicker": "认知 · L3", "title": "各模型的「AI 味」", "lead": "直接拿去回客户会被看出来，不信「一键去 AI 味」。", "width": "sm", "blocks": [{"type": "cards", "columns": 1, "items": [{"title": "ChatGPT", "text": "防御性强。"}, {"title": "Gemini", "text": "爱恭维。"}, {"title": "Claude", "text": "有翻译腔。"}]}], "prev": "tune-ai", "next": "memory-obsidian"}, "memory-obsidian": {"kicker": "认知 · L2", "title": "两个要重视的功能", "lead": "一个让 AI 越用越懂你，一个把资料放在本地给它调用。", "width": "md", "tags": ["Memory", "Obsidian"], "blocks": [{"type": "split", "ratio": "1:1", "cols": [[{"type": "text", "size": "lg", "text": "[[Memory]]"}, {"type": "text", "text": "会记住你的使用习惯和反馈，把每次操作体验融入记忆后台，越用越好用。"}, {"type": "callout", "tone": "info", "title": "先听一句", "text": "好比常去的理发店师傅，记住了你喜欢怎么剪。开着它，不用每次重复交代。"}], [{"type": "text", "size": "lg", "text": "Obsidian"}, {"type": "text", "text": "资料存本地供 AI 调用，不必自己天天打开。\n\n- 结构化思考\n- 生成点和连线的关系图\n- 调用本地文件\n- 不联网、安全、反应快\n\n不需要知道它装在哪，桌面也不用放快捷方式；它是给 AI 用的。AI 把你的资料、文档、私密信息、健康报告存在本地 Obsidian，其他 AI 可直接调用。"}]]}], "prev": "models-flavor", "next": "taste"}, "taste": {"kicker": "认知 · L2", "title": "品味决定价值", "lead": "价值在于由谁验收、区分；只用现成答案更容易被代替。", "width": "sm", "blocks": [{"type": "text", "text": "AI 怎么迭代也不会形成统一答案，因为人的品味和选择不同。心里守住最后一条线：「我也很厉害」。"}, {"type": "quote", "text": "先把电脑用起来，再用「问我 10 个问题」给自己定制课程；差距不在模型，而在目标清不清楚、结果能不能验收。", "by": "我的理解"}, {"type": "callout", "tone": "key", "title": "本节重点", "text": "1. AI 的能力目前锁在电脑上，先学会电脑办公，再学 AI。\n2. 用「问我 10 个问题」的 Prompt，让 AI 给自己定制课程。\n3. 不迷信工具和模型，工具到瓶颈后，拉开差距的是自己的能力。\n4. 重视 Memory 和 Obsidian，让 AI 越用越懂你。\n5. 价值在于验收和品味，只用现成答案更容易被代替。"}], "prev": "memory-obsidian"}, "schedule": {"kicker": "开班 · L2", "title": "作息和三条纪律", "lead": "9:30 不迟到（迟到扣分），作业当天交，上课期间不聚餐喝酒。", "width": "md", "blocks": [{"type": "table", "columns": ["时段", "时间", "安排"], "rows": [["上午", "09:30～12:30", "上午上课"], ["午间", "12:30～14:00", "午饭 / 午休"], ["下午", "14:00～17:30", "下午上课"], ["晚间", "17:30～19:30", "晚饭 / 休息"], ["晚间", "19:30～22:00", "晚上上课"], ["夜间", "22:00～24:00", "晚自习（自由自习）"]]}, {"type": "text", "text": "讲解时先听，说「做」再一起操作。要求：敢学、愿意学、会学。\n\n课程五部分：装软件 → 基础操作 → 进阶操作 → 实战带练 → 成果与作业。"}], "next": "tools-8"}, "tools-8": {"kicker": "开班 · L2", "title": "第一天要装的 8 款工具", "lead": "按类别记，装的时候对着这张表勾。", "width": "md", "blocks": [{"type": "table", "columns": ["工具类别", "具体工具"], "rows": [{"工具类别": "语音转文字", "具体工具": "通义听悟", "open": "tingwu"}, {"工具类别": "AI 工具", "具体工具": "DeepSeek、Workbody、豆包", "open": "learn-course"}, {"工具类别": "联网工具", "具体工具": "服务商爱坤（IKUU）；电脑客户端 FI Plug；苹果手机小火箭（Shadowrocket）", "open": "provider"}, {"工具类别": "浏览器", "具体工具": "Chrome", "open": "chrome"}, {"工具类别": "邮箱（按需）", "具体工具": "163 邮箱", "open": "provider"}, {"工具类别": "翻译工具", "具体工具": "沉浸式翻译", "open": "translate"}, {"工具类别": "截图软件", "具体工具": "课程推荐的截图工具（培训页「截图与录屏」下载）", "open": "screenshot"}, {"工具类别": "语音输入法", "具体工具": "微信输入法", "open": "wechat-ime"}]}], "prev": "schedule", "next": "tingwu"}, "tingwu": {"kicker": "开班 · L2", "title": "通义听悟：每天三场必须录全", "lead": "阿里旗下的 AI 语音转文本工具，每次上课前打开。不要事后让 AI 转写录音，会消耗大量 token。", "width": "md", "tags": ["每天 3 场"], "blocks": [{"type": "cards", "columns": 2, "items": [{"title": "边录边转文字", "text": "左屏实时转文字，右屏做笔记。"}, {"title": "区分说话人", "text": "适合开会讨论、小组活动。"}, {"title": "音字同步", "text": "点笔记里的某段文字，就能听到老师原话。", "open": "term-sync"}, {"title": "可上传录音", "text": "手机自带录音或别人发来的录音，都能转成文本笔记。"}]}, {"type": "callout", "tone": "tip", "title": "先不要付费", "text": "完全免费，赠送几百小时额度，上一两个月课都用不完。"}, {"type": "text", "text": "每天上午、下午、晚上各录一场，共 3 份录音用于复习。学 AI 深度原理、底层代码逻辑，看卡帕西的教程；现在看不懂，毕业后再深入。"}, {"type": "links", "items": [{"title": "安装和使用步骤", "text": "官网注册，先命名再录音", "open": "tingwu-steps"}]}, {"type": "quote", "text": "通义听悟的录音是之后所有复习的原材料，每天三场必须录全。", "by": "我的理解"}], "prev": "tools-8", "next": "tingwu-steps"}, "tingwu-steps": {"kicker": "开班 · L3", "title": "通义听悟：安装与使用", "lead": "用国内手机号注册即可。下课点暂停或结束。", "width": "sm", "blocks": [{"type": "steps", "items": [{"title": "打开官网注册", "text": "用国内手机号注册，验证码登录（也可扫码）。"}, {"title": "点「语音转文本」", "text": "就在首页第一个大卡片。"}, {"title": "先命名，再录音", "text": "左上角给文件命名（如「项目录音」），再点开始录音。"}, {"title": "下课再停", "text": "左屏实时转文字，右屏做笔记；下课点暂停或结束。"}]}, {"type": "callout", "tone": "key", "title": "本节重点", "text": "1. 课程目标是会用顶尖模型、了解行业资讯、知道深度 AI 研究用在哪，超越 99% 的人。\n2. 三条纪律：9:30 不迟到、作业当天交、上课期间不聚餐喝酒。\n3. 每次上课前打开通义听悟，上午、下午、晚上各录一场。\n4. 不要事后让 AI 转写录音，会消耗大量 token。"}], "prev": "tingwu"}, "why-blocked": {"kicker": "网络 · L2", "title": "为什么有些 AI 工具打不开", "lead": "按课堂笔记原样记下，够用就停，不往外扩。", "width": "md", "blocks": [{"type": "text", "text": "国内访问受限（如 Google、Codex、Gemini、Claude），或国外服务不对国内开放。\n\nGrok 例外：节点里有香港节点时，可直接用香港节点访问。\n\n课上讲的原理：经海外[[节点]]代为访问。[[VPN]] 把请求的信息包装成伪装过的内容，让[[防火墙]]认不出来，再由海外节点访问目标网站、把信息传回。"}, {"type": "callout", "tone": "info", "title": "选节点时记住", "text": "不选香港节点（谷歌、Claude 仍可能限制），优先选美国节点。点右上角小闪电测延迟：绿色可用，延迟越低越好。选定后不要随便跳，能用就一直用。"}], "next": "datacenter-ip"}, "datacenter-ip": {"kicker": "网络 · L2", "title": "机房 IP 和家庭宽带", "lead": "成千上万人共用同一机房 IP，容易被识别。家庭宽带目前用不到。", "width": "md", "blocks": [{"type": "text", "text": "中转站网络多从亚马逊或大企业批量购买服务器，成千上万人共用同一[[机房 IP]]。\n\n多人共用机房 IP 易被识别：多弹验证码、注册付款反复验证；部分网站视频不给放、信息比别人少。\n\n贵一点可能质量更高，便宜不一定差，取决于同机房用户里有没有批量操作的人。\n\nClaude 见到机房 IP 可能封号；需要时再用[[家庭宽带]]方案。家庭宽带最便宜也要 40 块钱以上一个月，目前用不到。"}, {"type": "links", "items": [{"title": "机房 IP 是什么", "text": "先听一句，再看解释", "open": "term-ip"}, {"title": "家庭宽带是什么", "text": "本课暂时用不到", "open": "term-homeband"}]}], "prev": "why-blocked", "next": "provider"}, "provider": {"kicker": "网络 · L2", "title": "服务商：注册与购买", "lead": "课堂推荐爱坤（IKUU），12 美元/月；已用四五年没跑路，速度中等。", "width": "md", "blocks": [{"type": "text", "text": "服务商和客户端是两件事。服务商提供网络；客户端只是工具，长得像不代表是同一家网络。只需记住两件事：服务商是哪家、它的订阅地址。有的服务商把网络和工具包装在一起，本质仍是两个东西。\n\n原来的网络完全没问题可以不换；为保持网络统一，建议统一换。"}, {"type": "steps", "items": [{"title": "用手机号或邮箱注册", "text": "国内邮箱可以，完成邮箱验证；之后登录也通过邮箱。"}, {"title": "进商店先买一个月", "text": "支付宝或微信支付。"}, {"title": "支付时务必关掉自动续费", "text": "只买一个月即可。"}]}, {"type": "callout", "tone": "tip", "title": "没有邮箱怎么办", "text": "先申请 163 邮箱（手机号@163.com），密码 8～16 位且含大小写，可存在浏览器或备忘录里。"}, {"type": "links", "items": [{"title": "保存订阅地址", "text": "这是钥匙，绝不外传", "open": "subscribe-save"}, {"title": "安装 FI Plug", "text": "电脑客户端的安装和放行", "open": "fiplug"}]}], "prev": "datacenter-ip", "next": "subscribe-save"}, "subscribe-save": {"kicker": "网络 · L3", "title": "把订阅地址存进备忘录", "lead": "不管哪家服务商，都必须有这个配置链接；找不到就找助教。", "width": "sm", "tags": ["绝不外传"], "blocks": [{"type": "text", "text": "订阅地址：在服务商网页首页往下翻，右下角找 Clash 订阅链接，点开复制。"}, {"type": "steps", "items": [{"title": "打开备忘录", "text": "在[[程序坞]]里找「备忘录」，图标是黄白相间的小便签。"}, {"title": "新建空白页粘贴", "text": "Command + V 粘贴。Command 在键盘左下角第 4 个键，类似 Windows 的 Ctrl；Command + C 复制，Command + V 粘贴，是最高频的快捷键。"}, {"title": "写上备注", "text": "备注「VPN 订阅地址」。"}]}, {"type": "callout", "tone": "warn", "title": "谁有这个地址谁就能用你的网络", "text": "只存在自己的备忘录里，绝不外传。"}], "prev": "provider", "next": "fiplug"}, "fiplug": {"kicker": "网络 · L3", "title": "安装电脑客户端 FI Plug", "lead": "界面直观，能看到上传下载速度和当前模式；和之前充值的其他代理不冲突。", "width": "sm", "blocks": [{"type": "steps", "items": [{"title": "下载安装包", "text": "在课程「启动软件下载」页下载 FI Plug 的 .dmg 安装包，点浏览器右上角下载按钮打开。"}, {"title": "拖进程序文件夹", "text": "双击后出现两个图标，按住鼠标把应用图标拖进程序文件夹。下载完不等于已安装。"}, {"title": "打不开就放行", "text": "提示「不能打开」时：左上角苹果图标 → 系统设置 → 隐私与安全 → 拉到底部「仍然要打开」→ 输入开机密码后回车。"}]}, {"type": "quote", "text": "买的是网络，装的是工具；订阅地址才是钥匙，只存在自己的备忘录里。", "by": "我的理解"}, {"type": "callout", "tone": "key", "title": "本节重点", "text": "1. 服务商提供网络，客户端只是工具，两者是分开的。\n2. 订阅地址是关键，存在自己的备忘录里，绝不外传。\n3. 买一个月即可，支付时务必关掉自动续费。\n4. FI Plug 打不开时，到「隐私与安全」里点「仍然要打开」。"}], "prev": "subscribe-save"}, "phone-setup": {"kicker": "环境 · L2", "title": "手机同样用这份订阅地址", "lead": "苹果走小火箭，安卓走谷歌商店，两条路不一样。", "width": "md", "blocks": [{"type": "tabs", "tabs": [{"label": "苹果手机", "blocks": [{"type": "text", "text": "客户端用小火箭（Shadowrocket），售价 2.99 美元，需从海外 App Store 获取，向本组助教领取海外苹果 ID；一个账号最多同时登录 10 人。"}, {"type": "steps", "items": [{"title": "打开 App Store", "text": "右上角头像 → 账户信息。"}, {"title": "退出当前账户", "text": "拉到底「退出当前账户」（只退商店账号，不退整机账号）。"}, {"title": "用助教给的海外 ID 登录", "text": "不要用原账号的自动填充。"}]}]}, {"label": "安卓手机", "blocks": [{"type": "text", "text": "直接从 Google Play 下载，不用切换账号。"}]}]}, {"type": "links", "items": [{"title": "三种模式和选节点", "text": "默认规则模式，系统代理必须打开，优先美国节点", "open": "modes-nodes"}]}], "next": "modes-nodes"}, "modes-nodes": {"kicker": "环境 · L3", "title": "三种模式、开关和选节点", "lead": "默认用规则模式。系统代理必须打开，否则等于没走代理。", "width": "md", "blocks": [{"type": "cards", "columns": 3, "items": [{"title": "规则模式", "text": "默认用它。国内走国内，国外产品和 AI 自动走代理，可一直开着。", "highlight": true}, {"title": "全局模式", "text": "所有流量都走代理。"}, {"title": "直连模式", "text": "相当于关掉代理。"}]}, {"type": "text", "text": "- [[系统代理]]必须打开，否则等于没走代理。\n- [[虚拟网卡]]一般可关；局域网代理不用开。\n- 虚拟网卡用于特殊情况：有些后台程序不服管控，开了它所有网络出口都必须经过它。"}, {"type": "callout", "tone": "key", "title": "怎么选节点", "text": "不选香港节点（谷歌、Claude 仍可能限制），优先选美国节点。不同服务商节点数量不同，两三个到五六个不等。点右上角小闪电测[[延迟]]：绿色可用，延迟越低越好。选定后不要随便跳，能用就一直用。"}], "prev": "phone-setup", "next": "chrome"}, "chrome": {"kicker": "环境 · L2", "title": "谷歌浏览器 Chrome", "lead": "新买的苹果电脑自带 Safari，需另装 Chrome。生态完整、插件丰富、全球占有率第一。", "width": "md", "blocks": [{"type": "text", "text": "谷歌账号：99% 以上的国外软件可直接用它注册登录。"}, {"type": "steps", "items": [{"title": "安装", "text": "在培训页面下载 .dmg，双击后拖拽安装。"}, {"title": "设为默认", "text": "右上角三个点 → 设置 → 默认浏览器 → 设为默认浏览器；成功后显示「已选择 Chrome 作为默认浏览器」。"}, {"title": "电脑微信也跟着走", "text": "左下角三条横线 → 设置 → 通用 → 勾选「使用默认浏览器打开第三方网页」。"}]}], "prev": "modes-nodes", "next": "translate"}, "translate": {"kicker": "环境 · L2", "title": "沉浸式翻译", "lead": "免费翻译插件。插件跟随谷歌账号，换电脑无需重装。", "width": "md", "blocks": [{"type": "steps", "items": [{"title": "打开扩展商店", "text": "通用安装路径：右上角三个点 → 扩展程序 → 访问应用商店 → 搜索 → 添加。"}, {"title": "搜索「沉浸式翻译」", "text": "排第一位，点添加；已添加的按钮显示「移除」。"}, {"title": "钉到工具栏", "text": "点拼图图标找到沉浸式翻译，点图钉固定到工具栏。"}]}, {"type": "text", "text": "- 可译网页、论文，给英文视频开字幕。\n- 页面可翻译时自动出现悬浮窗，点图标即翻译；看无字幕视频，点插件自动开启字幕翻译。\n- 默认用谷歌翻译即可；改用 OpenAI、Claude 会消耗 AI 额度。\n- 登录账号送 token 额度，可体验 AI 翻译；不登录也不影响基础翻译。\n- [[开发者模式]]：打开后可装自己写的插件，不开只能用谷歌商店的插件；本次只装商店插件，开不开都可以。"}, {"type": "callout", "tone": "warn", "title": "上网纪律", "text": "不乱截图、不乱回消息、不乱发信息；特殊时间节点少看少浏览。只以学习、研究的方式上网：看，不评价，不转发。"}], "prev": "chrome", "next": "wechat-ime"}, "wechat-ime": {"kicker": "环境 · L2", "title": "微信输入法：长 Prompt 用语音说", "lead": "语音转文字后自动总结、排版、纠错；罗列 1、2、3 点时自动排好。测过豆包输入法等第三方软件，都不如它好用。", "width": "sm", "blocks": [{"type": "text", "text": "现在可以一次输入几百上千字，一聊 3 分钟、5 分钟、10 分钟都有可能，打字太慢。没想清楚也可先说给 AI，让它归纳需求；长 Prompt 用语音输入。"}, {"type": "steps", "items": [{"title": "用微信登录", "text": "先登录再用。"}, {"title": "打开麦克风权限", "text": "不授权就说不了。"}, {"title": "自定义语音快捷键", "text": "默认可能是 Fn / 地球键，按住说话。"}]}], "prev": "translate", "next": "screenshot"}, "screenshot": {"kicker": "环境 · L2", "title": "截图：把问题指给 AI 看", "lead": "很多信息说不明白，截图告诉 AI 问题在哪是最简单的方式。", "width": "md", "blocks": [{"type": "cards", "columns": 3, "items": [{"title": "系统截图", "text": "Ctrl + Command + Shift + 4，一共 4 个键。"}, {"title": "微信截图", "text": "Ctrl + Command + A，一共 3 个键。"}, {"title": "课程推荐工具", "text": "快捷键 Ctrl + 1（2 个键）。先按住 Ctrl 再按 1，不要松开。", "highlight": true}]}, {"type": "text", "text": "课程推荐工具的功能：自动识别元素（鼠标悬停即选中）、拉框截取、画框和箭头标注、长截图、提取文字、录屏、钉图（可拖拽、放大缩小，Esc 关闭）。\n\n安装：培训页「截图与录屏」→ 官网下载 → 拖进程序文件夹。"}, {"type": "quote", "text": "浏览器进国外工具，翻译读原文，语音说长 Prompt，截图把问题指给 AI 看。", "by": "我的理解"}, {"type": "callout", "tone": "key", "title": "本节重点", "text": "1. 默认用规则模式，系统代理必须打开，节点优先选美国。\n2. 装 Chrome 并设为默认浏览器，谷歌账号能登录 99% 以上的国外软件。\n3. 跟 AI 对话时输入的全部信息都叫 Prompt，效果不好先查 Prompt。\n4. 长 Prompt 用语音输入，问题用截图指给 AI 看。"}], "prev": "wechat-ime", "next": "prompt-def"}, "prompt-def": {"kicker": "环境 · L2", "title": "Prompt 的正式定义", "lead": "跟 AI 对话时输入的全部信息统称 Prompt（提示词），不叫「提问」。", "width": "md", "tags": ["Prompt"], "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "好比给装修师傅的交代：说得越清楚，做出来越接近你想要的。AI 答得不好，先回头检查 Prompt。"}, {"type": "text", "text": "本质：用文字引导 AI 推测下一个字，是引导的过程，不是问答的过程。输入可以是问题、材料、文章、图片。\n\nAI 效果好不好，首先取决于 Prompt 质量；效果不好先查 Prompt。没想清楚也可先说给 AI，让它归纳需求；长 Prompt 用语音输入。现在可以一次输入几百上千字，一聊 3 分钟、5 分钟、10 分钟都有可能，打字太慢。"}, {"type": "links", "items": [{"title": "日报 Prompt 的结构", "text": "我是谁 + 我想干什么 + 希望你具体做什么", "open": "prompt-structure"}]}], "prev": "screenshot", "next": "prompt-structure"}, "prompt-structure": {"kicker": "环境 · L3", "title": "Prompt 就三句话", "lead": "我是谁 + 我想干什么 + 希望你具体做什么。", "width": "sm", "blocks": [{"type": "steps", "items": [{"title": "我是谁", "text": "先告诉它你的身份，比如「我是一个 AI 行业的初学者」。"}, {"title": "我想干什么", "text": "把目标说清楚，比如「我想快速了解 AI 行业的前沿资讯」。"}, {"title": "希望你具体做什么", "text": "把任务写具体，比如去哪些平台找哪些人、不要找半年没更新的。"}]}, {"type": "links", "items": [{"title": "看第一轮可复制的 Prompt", "text": "找活跃的信息源", "open": "prompt-sources"}]}], "prev": "prompt-def"}, "daily-bot": {"kicker": "Bot · L2", "title": "第一个 Bot：每天 8 点 AI 日报", "lead": "三轮对话是通用模板：先圈范围，再定格式和时间，最后验货。", "width": "lg", "tags": ["例行任务"], "blocks": [{"type": "steps", "items": [{"title": "点左上角加号", "text": "开始创建一个新 Bot。"}, {"title": "取名，选图标", "text": "可选形状（圆形、云朵、方块、水滴等）和颜色，可都不选。"}, {"title": "点「创建」", "text": "Bot 出现在侧边栏。"}]}, {"type": "flow", "ends": true, "items": [{"title": "第一轮", "text": "找活跃的信息源", "arrow": "圈范围", "open": "prompt-sources"}, {"title": "第二轮", "text": "设成每天 8 点的 AI 日报", "arrow": "定格式", "open": "prompt-digest", "highlight": true}, {"title": "第三轮", "text": "必须实操一遍，见到结果", "arrow": "验货"}]}, {"type": "text", "text": "### 第三轮：必须实操一遍\n\n标准：AI 说「好了」不算数，必须看到结果。一句「测一下」即可，可用语音说；不用一字不差，意思到位就行。第一次运行较慢：要搜资料、整理内容、排版，等它跑完。核对：标题加粗、条目分隔、来源在句末。\n\n### 例行任务\n\n点对话框正上方小头像打开侧边栏查看。可关闭或改时间。周末默认也推送，只想看工作日要另外说明。推送可能提前或延误，第一次可能在 8 点之后送到。\n\n### 改名、换图标\n\n点对话框正上方小头像打开侧边栏，在图标处换形状和颜色。名字默认没有输入框，双击名字即可输入新名字。"}, {"type": "links", "items": [{"title": "第一轮 Prompt", "text": "找公众号和 X 上活跃的 AI 博主", "open": "prompt-sources"}, {"title": "第二轮要求清单", "text": "可直接当 Prompt 用", "open": "prompt-digest"}, {"title": "还可以怎么扩展", "text": "加量、垂类、改成图片、换领域", "open": "daily-extend"}]}], "next": "prompt-sources"}, "prompt-sources": {"kicker": "Bot · L3", "title": "第一轮：找活跃的信息源", "lead": "可直接复制粘贴发送，也可稍作修改，加入自己的倾向。X 就是原来的 Twitter。", "width": "md", "blocks": [{"type": "code", "lang": "prompt", "label": "找信息源.prompt", "code": "我是一个 AI 行业的初学者，我想要快速了解 AI 行业的一些前沿的资讯。我希望你帮我搜索一下微信公众号和 X 平台上有哪些著名的 AI 的博主，并且也是比较活跃的，你不能到处给我搜一些半年没更新的人。作为我后续了解 AI 的一些渠道。"}, {"type": "text", "text": "结果来源如 DeepMind、Hugging Face、DeepSeek 官方账号，可信度高；Hugging Face 是 AI 界的[[开源]]平台；约 80% 是业内天天在看的内容。"}], "prev": "daily-bot", "next": "prompt-digest"}, "prompt-digest": {"kicker": "Bot · L3", "title": "第二轮：每天 8 点的日报要求", "lead": "下面这份清单可直接当 Prompt 用。", "width": "md", "blocks": [{"type": "code", "lang": "prompt", "label": "AI日报要求.prompt", "code": "基于上面的信息源，每天北京时间 8 点推送「AI 日报」。\n每个标题加粗。\n内容一句话讲清，不要废话。\n每条前加符号（只为美观，可不加）。\n条目之间分隔明显。\n来源放在句末，方便点进去细看。\n删掉重复信息和没用的信息。"}, {"type": "text", "text": "设好后去侧边栏查看[[例行任务]]。周末默认也推送，只想看工作日要另外说明。"}], "prev": "prompt-sources", "next": "daily-extend"}, "daily-extend": {"kicker": "Bot · L4", "title": "日报还可以怎么用", "lead": "先跑通，再按需要加码。", "width": "sm", "blocks": [{"type": "cards", "columns": 2, "items": [{"title": "加量", "text": "嫌少可加到 30～40 条。"}, {"title": "垂类", "text": "要更垂类的博主并解释内容；或盯已关注的号做早间总结。"}, {"title": "形式", "text": "改成图片日报，排版好看、加底色。"}, {"title": "换领域", "text": "科技、游戏热门更新、财经新闻与市场动态、产品硬件发布、最近上线电影、有趣书籍等。"}]}, {"type": "callout", "tone": "key", "title": "本节重点", "text": "1. Prompt 结构：我是谁 + 我想干什么 + 希望你具体做什么。\n2. 三轮对话：先找信息源，再定格式和推送时间，最后让它实操一遍。\n3. AI 说「好了」不算数，必须看到结果。"}], "prev": "prompt-digest"}, "explain-bot": {"kicker": "进阶 · L2", "title": "专业名词解释 Bot", "lead": "先一个词一个词试，试完再批量生成。第一次不必追求完美提示词。", "width": "md", "blocks": [{"type": "steps", "items": [{"title": "新建 Bot", "text": "输入名字（如「专业名词解释」），选风格和颜色，点「创建」。"}, {"title": "把要求写清楚", "text": "需求场景、先讲故事再解释、不要套娃、每次 300 字以内。"}, {"title": "先试再批量", "text": "先小幅迭代、再批量生成，避免耗 token 又解释得不好。"}]}, {"type": "code", "lang": "prompt", "label": "名词解释要求.prompt", "code": "需求场景：学习 AI 相关的专业名词。\n先用寓言故事循序渐进讲清概念，故事结尾让人恍然大悟；故事之后再补一段解释，把概念说清楚。\n每个词只保留必要信息，不要「套娃」：解释一个词时不要带出一堆新的专业词。\n逻辑清晰、不绕弯，每次解释控制在 300 字以内。"}, {"type": "text", "text": "300 字是凭感觉定的，200 字或 400 字也可能更好。先小幅迭代、再批量生成。"}], "next": "build-flow"}, "build-flow": {"kicker": "进阶 · L2", "title": "建 Bot 的最小流程", "lead": "四步就够：新建、定样子、交代任务、测试。", "width": "sm", "blocks": [{"type": "steps", "items": [{"title": "点加号新建 Bot", "text": "从空白开始。"}, {"title": "定好头像、名字、颜色、基础信息", "text": "先让它能被认出来。"}, {"title": "告诉它要干什么", "text": "把任务说清楚。"}, {"title": "实际测试一次", "text": "有问题就检查结果，继续调整。"}]}], "prev": "explain-bot", "next": "record-skill"}, "record-skill": {"kicker": "进阶 · L2", "title": "录屏教 Bot，总结成 Skill", "lead": "教 Bot 做事有两种方式：用语言描述每一步，或用录屏功能。办得好靠模型能力，每次都办好靠 Skill。", "width": "lg", "tags": ["Skill", "云电脑"], "blocks": [{"type": "text", "text": "入口：聊天框左下角旁的小加号，有两个功能——给文件、教它录一遍。点「教它录一遍」，进入 Grok Bot 自带的[[云电脑]]。\n\n云电脑是在线的电脑，每人一台，硬件放在美国服务器；配置较低，8G 运行内存，操作会卡。目前只有 Grok Bot 有，Codex、Claude 都没有。"}, {"type": "cards", "columns": 2, "items": [{"title": "完整操作步骤", "text": "想好步骤、录一遍、总结成 Skill、设定时、一定要测。", "open": "record-steps"}, {"title": "云电脑要注意什么", "text": "不要发微信，可以后台干，卡了就让人接管。", "open": "cloud-pc"}]}, {"type": "text", "text": "### Skill 是什么\n\n[[Skill]]：一套写好的、可使用的使用说明书；当前任务对得上时，Agent 就会取出来用，不用每次重新教、重新演示。通常只针对某一类特定任务，不是通用的。里面包含步骤、注意点、需要的信息和材料，让同一类任务按同样标准完成。\n\n模型本身不太可预测，同一个问题问第二遍效果可能不一样：办得好靠模型能力，每次都办好靠 Skill。\n\n查看：点左下角「三个方块加一个加号」的图标，进入工具列表；技能入口藏得较深。官方想弱化技能属性，不建议没事去改。修改：直接跟它说「这一步我不想这么做，我要这么做」，改完保存会自动存进技能。"}, {"type": "links", "items": [{"title": "不录屏行不行", "text": "描述清楚也可能完成，登录环节容易卡住", "open": "bot-uses"}]}], "prev": "build-flow", "next": "record-steps"}, "record-steps": {"kicker": "进阶 · L3", "title": "录屏教 Bot 的七步", "lead": "示例：每天定时给抖音好友发消息。只要是重复性的、电脑能操作的事情，教它一遍应该都可以。", "width": "md", "blocks": [{"type": "steps", "items": [{"title": "提前想好要做哪几步", "text": "先在脑子里过一遍。"}, {"title": "点「开始录制」", "text": "在云电脑上把流程操作一遍。"}, {"title": "结束录制", "text": "视频自动发给 Bot。"}, {"title": "Bot 自行观看学习", "text": "把流程总结成 Skill，按第一步、第二步……列出。"}, {"title": "它会问要不要设定时任务", "text": "几点执行，一并说清。"}, {"title": "一定要测试", "text": "不测试，就不确定明天干不干、干得好不好。"}, {"title": "去 Bot 里确认执行成功", "text": "确认成功，才算跑通。"}]}], "prev": "record-skill", "next": "cloud-pc"}, "cloud-pc": {"kicker": "进阶 · L3", "title": "云电脑练习和注意点", "lead": "任务：让 Bot 操作云电脑完成一件事，内容不限，约留 20 分钟尝试。", "width": "md", "blocks": [{"type": "text", "text": "可选内容：给抖音某人发消息、查看某人账号是否更新、每天搜喜欢的网站查信息、打卡签到、定期看账单等。"}, {"type": "callout", "tone": "danger", "title": "不要让它发微信聊天", "text": "微信只能登一台电脑，会顶掉自己的电脑；微信也不能长时间保留账号信息，每次登录都要重新操作。"}, {"type": "text", "text": "云电脑不干扰本机使用，可以让它在后台干 1～2 小时；如果用本机操作，AI 干活时人就不能干任何活。觉得卡时：描述清楚，让它在关键时候由人接管电脑；录一点点也可以。"}, {"type": "links", "items": [{"title": "分享链接、签到、不录屏怎么做", "text": "Bot 的其他用法", "open": "bot-uses"}]}], "prev": "record-steps", "next": "bot-uses"}, "bot-uses": {"kicker": "进阶 · L2", "title": "Bot 的其他用法", "lead": "能重复的电脑操作，都可以交给它。登录环节可能要人接手。", "width": "md", "blocks": [{"type": "table", "columns": ["用法", "做法"], "rows": [["分享链接", "让 Bot 把抖音上看到的视频链接分享给指定好友，用云电脑里注册的账号发出，几分钟完成"], ["签到领积分", "录一遍登录「即梦」、点签到领 40 积分的过程，让 Bot 每天去签到；耗一点流量和 token，成本不高"], ["不录屏", "只用语言描述也可能完成，描述足够清晰就不一定要录屏；但登录环节容易卡住，Bot 不知道账号密码，需要人工接管登录"]]}], "prev": "cloud-pc", "next": "avatar"}, "avatar": {"kicker": "进阶 · L2", "title": "Grok 生图与换头像", "lead": "Grok 除了文本对话、做个人 Agent，还能生图，效果不是最好但还可以。", "width": "sm", "blocks": [{"type": "steps", "items": [{"title": "点 Bot 最上方的「基础信息」", "text": "先进入基础信息。"}, {"title": "在右侧弹出框里点头像", "text": "三种方式：3 个默认形象（圆球、水滴、方块）、生成、上传电脑里的图片。"}, {"title": "优先用生成", "text": "在输入框描述想要的头像风格，点「生成」。"}]}, {"type": "text", "text": "进阶：专门建一个生图 Bot，每次新建 Bot 就让它按设定好的风格替换头像。"}], "prev": "bot-uses", "next": "devices"}, "devices": {"kicker": "进阶 · L2", "title": "手机端、多设备和开机", "lead": "同一账号打通多台设备。电脑必须开机，人不在旁边也能让 Bot 找文件。", "width": "md", "blocks": [{"type": "text", "text": "手机下载 Grok Bot，登录同一账号：\n\n- 苹果：在 App Store 搜索，需要国外苹果商店账号，不要退出原账号。\n- 安卓：在 Google Play 搜索下载。\n\n打开多台电脑后，所有电脑上的文件和信息互通。人不在电脑旁时，可用手机让 Bot 在电脑里（如备忘录、桌面）查找文件、报出内容，或把原始文件直接发过来。\n\n电脑必须开机；Mac 不需要关机，设置成永不关机。使用时尽量插着电：电池有循环次数，插电使用更耐久。"}, {"type": "callout", "tone": "info", "title": "跟装小火箭不一样", "text": "装小火箭时要退出 App Store 当前账户（只退商店账号）。下载手机版 Grok Bot 时，需要国外商店账号，但不要退出原账号。"}], "prev": "avatar", "next": "group-pin"}, "group-pin": {"kicker": "进阶 · L2", "title": "Bot 分组与置顶", "lead": "常用的 Bot 置顶。没置顶的按和你最近发言的先后排列。", "width": "sm", "blocks": [{"type": "steps", "items": [{"title": "点某个 Bot，点「创建分组」", "text": "新分组默认出现在最前。"}, {"title": "给分组命名", "text": "如学习组、工作组、日常组，回车完成。"}, {"title": "把其他 Bot 拖进对应分组", "text": "也可以拖回。"}]}, {"type": "text", "text": "[[置顶]]：把 Bot 拖到上边区域，它就永远排在上面；不拖的按与 Bot 发言的顺序排列。"}], "prev": "devices", "next": "manager-bot"}, "manager-bot": {"kicker": "进阶 · L2", "title": "任务交给总管 Bot", "lead": "新建时默认一直在最上面、右边带星标的 Bot，就是总管 Bot。", "width": "md", "blocks": [{"type": "text", "text": "不用挨个发给[[子 Bot]]，只发给[[总管 Bot]]，由它判断交给谁最合适。\n\n- 问 Skill 是什么，它交给名词解释 Bot。\n- 给 AI 日报加信息源，它交给 AI 日报 Bot。\n- 还能让它批量建 Bot、拉群讨论、自动换头像。\n\n拉群讨论时提前定好讨论几轮、最后由谁总结；它可能理不清发言顺序，要检查结果。"}, {"type": "links", "items": [{"title": "课堂练习（约 5 分钟）", "text": "分组、置顶、给总管发一条消息", "open": "practice-manager"}]}], "prev": "group-pin", "next": "practice-manager"}, "practice-manager": {"kicker": "进阶 · L3", "title": "课堂练习：分组、置顶、派任务", "lead": "限时约 5 分钟。", "width": "sm", "blocks": [{"type": "steps", "items": [{"title": "把手里的 Bot 分组", "text": "3 个、4 个或几个都行，一个组一个 Bot 也行。"}, {"title": "把以后必用的 Bot 置顶", "text": "常用的固定在上面。"}, {"title": "给总管 Bot 发一条消息", "text": "让它把需求传递给子 Bot。"}]}], "prev": "manager-bot", "next": "quota"}, "quota": {"kicker": "进阶 · L2", "title": "额度要每天看一眼", "lead": "周用量会重置，一个月有 4 次重置机会。", "width": "md", "blocks": [{"type": "text", "text": "需要每天查看用量。可以专门建一个额度管家 Bot，让它：\n\n- 提醒消耗速度，如「预计只能撑 2.7 天」。\n- 查哪个额度用得高，优化额度。\n- 剩最后两天且有余量时，提醒赶紧用；用多了，提前提醒放慢速度。"}], "prev": "practice-manager", "next": "reader-bot"}, "reader-bot": {"kicker": "进阶 · L2", "title": "陪读小助手 Bot", "lead": "每天有固定的写笔记任务，内容多且碎，手敲可能遗漏，手敲与 AI 结合。", "width": "md", "blocks": [{"type": "text", "text": "把下面这些要求告诉它，再把录音转写或课堂笔记发给它整理。"}, {"type": "links", "items": [{"title": "陪读小助手的提示词要点", "text": "七条要求，可直接对照着写", "open": "reader-prompt"}]}], "prev": "quota", "next": "reader-prompt"}, "reader-prompt": {"kicker": "进阶 · L3", "title": "陪读小助手：提示词要点", "lead": "像陪上课的同学一样交流。", "width": "md", "blocks": [{"type": "code", "lang": "prompt", "label": "陪读小助手.prompt", "code": "你是我的陪读小助手。\n我将参加为期 9 天的 AI 学习，每次课后发录音转写稿或课堂笔记，请你整理复习。\n按课程天数和主题归纳。\n先用一句话说这节课讲了什么，再罗列重点信息。\n课堂例子和作业涉及的软件操作按顺序整理：今天干了什么、每一步怎么做。\n录音听不清或材料没说清的地方直接标出来，之后手动优化。\n像陪上课的同学一样交流。"}], "prev": "reader-bot", "next": "md-html"}, "md-html": {"kicker": "进阶 · L2", "title": "Markdown 和 HTML", "lead": "Markdown 是 AI 最熟悉的文字形式；作业最终以 HTML 形式上传。", "width": "lg", "tags": ["Markdown", "HTML"], "blocks": [{"type": "table", "columns": ["写法", "作用"], "rows": [["一个井号加空格", "一级标题"], ["两个井号加空格", "二级标题"], ["三个井号加空格", "三级标题"], ["1、2、3 等序号", "列出步骤或要点"], ["加粗", "代表关键信息"]]}, {"type": "text", "text": "之前常用的是 Word 文档，即 DOC 格式，用 Word 或 WPS 打开。在聊天框输入「井号加空格加内容」，自己看不会变成标题（某些笔记软件会），但 AI 能看懂这种符号。\n\n信息太多时，不加标题，AI 容易把重要信息当成不重要的；加了标题，它就知道这是重要信息、后面跟着相关内容。AI 训练语料里很多信息都是这种形式。前 AI 时代跟 AI 交流不用自然语言，而是用井号、一级二级标题、12345 罗列等结构化符号区分层次，模型能力更强；现在不需要这么复杂。\n\n[[HTML]]：网页文件形式，后缀名为 .html，用浏览器直接打开。课上看到的 PPT、发的链接都是网页形式，背后都是 HTML 文件。AI 直接做 PPT 有时不好看；HTML 的样式、大小、颜色、画框、红线等都由背后代码直接生成，好看、质量高。一份 HTML 笔记可以包含：内容、结构图、知识点总结、每个步骤和概念、这节课要记住什么、任务怎么做、角色关系图。"}, {"type": "links", "items": [{"title": "作业一怎么做", "text": "三样材料交给 AI，生成 HTML 再上传", "open": "html-homework-steps"}]}, {"type": "quote", "text": "能重复的电脑操作，录一遍交给 Bot 并一定测试；Bot 多了用分组、置顶和总管 Bot 管理；每天的笔记交给 AI 整理成 HTML 交作业。", "by": "我的理解"}], "prev": "reader-prompt", "next": "html-homework-steps"}, "html-homework-steps": {"kicker": "进阶 · L3", "title": "HTML 笔记怎么做", "lead": "以后的大会汇报、提案、大作业都是这个形式。", "width": "sm", "blocks": [{"type": "steps", "items": [{"title": "准备三样材料", "text": "自己的笔记、录音转写文本（录音工具可直接导出文本）、课上文件。"}, {"title": "一起交给 AI", "text": "加上网页设计 Skill 包，让它生成 HTML 文件。"}, {"title": "以 HTML 形式上传作业", "text": "检查排版和视觉效果，视觉效果也计分。"}]}, {"type": "callout", "tone": "key", "title": "第 6 节重点", "text": "1. 建 Bot 最小流程：新建 → 定头像、名字、颜色、基础信息 → 交代任务 → 测试。\n2. 录屏教 Bot：录一遍 → Bot 总结成 Skill → 设定时任务 → 一定要测试。\n3. 云电脑不干扰本机，但不要让它发微信聊天。\n4. 任务只发给总管 Bot，由它分派给子 Bot。\n5. 每天查看额度用量；作业以 HTML 形式上传。"}], "prev": "md-html"}, "hw-all": {"kicker": "作业 · L2", "title": "今晚三件事", "lead": "用 AI 把笔记做成好看的 HTML，用 Bot 出题考自己，再搭一组分工清楚的 Bot。", "width": "md", "blocks": [{"type": "cards", "columns": 3, "items": [{"icon": "doc", "title": "作业一", "text": "网页设计 Skill 包 + 录音转写 + 笔记 → HTML，视觉效果计分。", "open": "hw1"}, {"icon": "check", "title": "作业二", "text": "出 20 题、每题 1 分，交题目和成绩报告，占 20 分。", "open": "hw2"}, {"icon": "users", "title": "作业三", "text": "至少 3 个全新 Bot，写清做什么、为什么建、关系和帮助。", "highlight": true, "open": "hw3"}]}, {"type": "links", "items": [{"title": "分享和创建副本", "text": "右上角分享，生成公开模板", "open": "share-bot"}, {"title": "公开平台投稿", "text": "密钥 + 链接，每人最少传 2 个", "open": "publish"}]}], "next": "hw1"}, "hw1": {"kicker": "作业 · L2", "title": "作业一：HTML 笔记", "lead": "视觉效果也计分。", "width": "sm", "blocks": [{"type": "steps", "items": [{"title": "准备录音转写文本和自己的笔记", "text": "录音工具可直接导出文本。"}, {"title": "加上网页设计 Skill 包", "text": "一起交给 AI 生成 HTML 笔记。"}, {"title": "检查排版和视觉效果", "text": "视觉效果也计分，再上传。"}]}], "prev": "hw-all", "next": "hw2"}, "hw2": {"kicker": "作业 · L2", "title": "作业二：AI 考核", "lead": "本项占 20 分，只看成绩报告的结果。", "width": "sm", "blocks": [{"type": "steps", "items": [{"title": "让 Bot 学会出题 Skill", "text": "先把出题的方法教给它。"}, {"title": "让它出 20 道题", "text": "每题 1 分。"}, {"title": "自己作答", "text": "作答后让它生成[[成绩报告]]。"}, {"title": "提交题目和成绩报告", "text": "两项都要交。"}]}], "prev": "hw1", "next": "hw3"}, "hw3": {"kicker": "作业 · L2", "title": "作业三：自建 Bot 团队", "lead": "至少新建 3 个全新的 Bot。协作与否自己决定。", "width": "sm", "blocks": [{"type": "text", "text": "每个 Bot 写清：\n\n- 做什么\n- 为什么建\n- 和其他 Bot 的关系\n- 能带来什么帮助\n\n没有思路时，让 AI 向自己提问，帮自己理清需求。"}], "prev": "hw2", "next": "share-bot"}, "share-bot": {"kicker": "作业 · L2", "title": "导出分享 Bot", "lead": "点「创建副本」生成的就是公开模板，谁点开都能加入自己的左侧栏，再按自己的需要改。", "width": "sm", "blocks": [{"type": "steps", "items": [{"title": "点右上角「分享」", "text": "先打开分享。"}, {"title": "选「创建副本」", "text": "生成公开[[模板]]。"}, {"title": "把链接发给别人", "text": "别人点开后，这个 Bot 会加入他的左侧栏，他可以修改。"}]}, {"type": "links", "items": [{"title": "再投稿到公开平台", "text": "每人最少上传 2 个自己最认可的 Bot", "open": "publish"}]}], "prev": "hw3", "next": "publish"}, "publish": {"kicker": "作业 · L3", "title": "公开平台投稿", "lead": "平台共 80 个座位。平台展示 Bot 用到的技能经验，对话内容不会泄露。", "width": "md", "blocks": [{"type": "steps", "items": [{"title": "打开公开平台链接", "text": "点「公开投稿」。"}, {"title": "粘贴本人的上传密钥", "text": "每位学员一个专用字符，用来限定只有本班学员能发布。"}, {"title": "点「发布」拿到 Bot 链接", "text": "把链接粘贴进去。"}, {"title": "名字和介绍会自动带入", "text": "可以修改。"}, {"title": "选颜色和头部装饰", "text": "按你喜欢的样子选。"}, {"title": "点「上传并公开」", "text": "每人最少上传 2 个自己最认可的 Bot。"}]}, {"type": "quote", "text": "今天的作业是三件事：用 AI 把笔记做成好看的 HTML，用 Bot 出题考自己，再搭一组分工清楚的 Bot；做好的 Bot 可以生成副本分享，也可以投稿到公开平台。", "by": "我的理解"}, {"type": "callout", "tone": "key", "title": "本节重点", "text": "1. 作业一：网页设计 Skill 包 + 录音转写 + 笔记 → HTML，视觉效果计分。\n2. 作业二：出 20 题、每题 1 分，交题目和成绩报告，占 20 分。\n3. 作业三：至少 3 个全新 Bot，写清各自做什么、为什么建、关系和帮助。\n4. 分享：右上角「分享」→「创建副本」→ 公开模板。\n5. 投稿：公开投稿 → 粘贴上传密钥 → 粘贴 Bot 链接 → 选颜色和头部装饰 → 上传并公开；每人最少传 2 个。"}], "prev": "share-bot"}, "prompts-pack": {"kicker": "资料 · L2", "title": "今天能直接复制的 Prompt", "lead": "都来自课堂原文，可按需要稍作修改。", "width": "lg", "blocks": [{"type": "code", "lang": "prompt", "label": "问我10个问题.prompt", "code": "你好，我想学 AI，你问我 10 个问题，帮我确定我想学什么，我想怎么学，我想学到什么程度，然后通过我回答的 10 个问题答案，帮我做一个课程。"}, {"type": "code", "lang": "prompt", "label": "找信息源.prompt", "code": "我是一个 AI 行业的初学者，我想要快速了解 AI 行业的一些前沿的资讯。我希望你帮我搜索一下微信公众号和 X 平台上有哪些著名的 AI 的博主，并且也是比较活跃的，你不能到处给我搜一些半年没更新的人。作为我后续了解 AI 的一些渠道。"}, {"type": "code", "lang": "prompt", "label": "AI日报要求.prompt", "code": "基于上面的信息源，每天北京时间 8 点推送「AI 日报」。\n每个标题加粗。\n内容一句话讲清，不要废话。\n每条前加符号（只为美观，可不加）。\n条目之间分隔明显。\n来源放在句末，方便点进去细看。\n删掉重复信息和没用的信息。"}, {"type": "code", "lang": "prompt", "label": "名词解释要求.prompt", "code": "需求场景：学习 AI 相关的专业名词。\n先用寓言故事循序渐进讲清概念，故事结尾让人恍然大悟；故事之后再补一段解释，把概念说清楚。\n每个词只保留必要信息，不要「套娃」：解释一个词时不要带出一堆新的专业词。\n逻辑清晰、不绕弯，每次解释控制在 300 字以内。"}, {"type": "code", "lang": "prompt", "label": "陪读小助手.prompt", "code": "你是我的陪读小助手。\n我将参加为期 9 天的 AI 学习，每次课后发录音转写稿或课堂笔记，请你整理复习。\n按课程天数和主题归纳。\n先用一句话说这节课讲了什么，再罗列重点信息。\n课堂例子和作业涉及的软件操作按顺序整理：今天干了什么、每一步怎么做。\n录音听不清或材料没说清的地方直接标出来，之后手动优化。\n像陪上课的同学一样交流。"}]}, "terms": {"kicker": "名词 · L2", "title": "名词口袋", "lead": "每个词先听一句小故事，再看直白解释。都来自课堂名词表。", "width": "lg", "blocks": [{"type": "tabs", "style": "chips", "tabs": [{"label": "第 1 节", "blocks": [{"type": "links", "items": [{"title": "AI", "text": "什么都懂一点的助理", "open": "term-ai"}, {"title": "后 AI 时代", "text": "不会用就很难出门办事", "open": "term-post-ai"}, {"title": "Bot", "text": "专门给你送报的小助理", "open": "term-bot"}, {"title": "Prompt", "text": "给装修师傅的交代", "open": "term-prompt"}, {"title": "Memory", "text": "记住你怎么剪的理发师", "open": "term-memory"}]}]}, {"label": "第 2 节", "blocks": [{"type": "links", "items": [{"title": "大模型", "text": "AI 背后的大脑", "open": "term-model"}, {"title": "token", "text": "打车的公里数", "open": "term-token"}, {"title": "音字同步", "text": "带歌词的播放器", "open": "term-sync"}]}]}, {"label": "第 3 节", "blocks": [{"type": "links", "items": [{"title": "节点", "text": "不同的快递中转仓", "open": "term-node"}, {"title": "机房 IP", "text": "一栋楼共用一个门牌号", "open": "term-ip"}, {"title": "家庭宽带", "text": "看起来像普通住户", "open": "term-homeband"}, {"title": "订阅地址", "text": "Wi-Fi 密码加门钥匙", "open": "term-sub"}, {"title": "VPN", "text": "把请求打包伪装后再送出", "open": "term-vpn"}, {"title": "防火墙", "text": "门口的检查关卡", "open": "term-fw"}, {"title": "程序坞", "text": "屏幕底下那一排图标", "open": "term-dock"}]}]}, {"label": "第 4 节", "blocks": [{"type": "links", "items": [{"title": "规则模式", "text": "门口的分拣员", "open": "term-rule"}, {"title": "全局模式", "text": "所有快递都走国际仓", "open": "term-global"}, {"title": "直连模式", "text": "相当于把客户端关了", "open": "term-direct"}, {"title": "延迟", "text": "发出去要等多久", "open": "term-latency"}, {"title": "系统代理", "text": "总开关", "open": "term-sysproxy"}, {"title": "虚拟网卡", "text": "再加一个总阀门", "open": "term-tun"}, {"title": "插件", "text": "给浏览器装的小 App", "open": "term-plugin"}, {"title": "开发者模式", "text": "允许安装未知来源", "open": "term-dev"}]}]}, {"label": "第 5 节", "blocks": [{"type": "links", "items": [{"title": "例行任务", "text": "每天 8 点响的闹钟", "open": "term-routine"}, {"title": "开源", "text": "公开出来谁都能用", "open": "term-oss"}]}]}, {"label": "第 6 节", "blocks": [{"type": "links", "items": [{"title": "Agent", "text": "能替你动手的 AI", "open": "term-agent"}, {"title": "云电脑", "text": "放在网上的一台电脑", "open": "term-cloud"}, {"title": "运行内存", "text": "临时堆东西的桌面", "open": "term-ram"}, {"title": "Skill", "text": "写好的使用说明书", "open": "term-skill"}, {"title": "总管 Bot", "text": "带星标的分派人", "open": "term-manager"}, {"title": "子 Bot", "text": "各管一摊事", "open": "term-subbot"}, {"title": "置顶", "text": "固定在最上面", "open": "term-pin"}, {"title": "周用量", "text": "按周重置的额度", "open": "term-quota"}, {"title": "Markdown", "text": "几个符号标出层次", "open": "term-md"}, {"title": "HTML", "text": "浏览器打开的网页文件", "open": "term-html"}]}]}, {"label": "第 7 节", "blocks": [{"type": "links", "items": [{"title": "成绩报告", "text": "只看这份结果", "open": "term-report"}, {"title": "副本", "text": "复制出一份给你改", "open": "term-copy"}, {"title": "模板", "text": "公开出去直接拿来用", "open": "term-template"}, {"title": "密钥", "text": "本班学员才能发布", "open": "term-key"}]}]}]}]}, "term-ai": {"kicker": "第 1 节 · L3", "title": "AI", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "可以把它想成一个什么都懂一点的助理。你给它下指令，它帮你干活，但干得好不好要你自己验收。"}, {"type": "text", "text": "人工智能，就是让电脑像人一样能看懂文字、会写、会画、会编程的技术。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-post-ai": {"kicker": "第 1 节 · L3", "title": "后 AI 时代", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "好比移动支付普及后，不会扫码就很难出门办事；到那时不会用 AI，日常工作和生活都会受影响。"}, {"type": "text", "text": "AI 已经把社会生产方式彻底改造完之后的阶段。课上判断它大约在 2026～2029 年到来。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-bot": {"kicker": "第 1 节 · L3", "title": "Bot", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "像你雇了一个只负责每天给你送报纸的小助理，不用每次重新解释。比如本课做的「每天 8 点 AI 日报」就是一个 Bot。"}, {"type": "text", "text": "专门干某一类活的 AI 助手，一次把任务和要求交代清楚，以后反复用。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-prompt": {"kicker": "第 1 节 · L3", "title": "Prompt", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "好比给装修师傅的交代：说得越清楚，做出来越接近你想要的。AI 答得不好，先回头检查 Prompt。"}, {"type": "text", "text": "中文叫提示词，就是你发给 AI 的所有内容，不只是一句问题，还包括资料、文章、图片和你的要求。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-memory": {"kicker": "第 1 节 · L3", "title": "Memory", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "好比常去的理发店师傅记住了你喜欢怎么剪。开着它，AI 会越用越懂你，不用每次重复交代。"}, {"type": "text", "text": "AI 的记忆功能，会把你平时的习惯、喜好和纠正过它的地方记下来。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-model": {"kicker": "第 2 节 · L3", "title": "大模型", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "你用的各种 AI 聊天软件，背后都是某个大模型在干活。"}, {"type": "text", "text": "AI 背后的「大脑」，是用海量文字训练出来的程序。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-token": {"kicker": "第 2 节 · L3", "title": "token", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "可以想成打车的公里数。你发给它的字和它回你的字都要算。说得越多、让它写得越长，消耗的额度和花的钱就越多，所以长录音不要事后再交给 AI 转写。"}, {"type": "text", "text": "AI 读字和写字的计费单位。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-sync": {"kicker": "第 2 节 · L3", "title": "音字同步", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "好比带歌词的音乐播放器，点哪句歌词就跳到哪句歌。复习时点一下笔记里的某段文字，就能直接听老师那一段原话。"}, {"type": "text", "text": "录音和转出来的文字一一对上。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-node": {"kicker": "第 3 节 · L3", "title": "节点", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "像寄快递走不同的中转仓，选的节点不同，速度和能打开的网站也不同；一般选延迟低的美国节点。"}, {"type": "text", "text": "服务商放在不同国家和城市的「中转站」服务器。你的上网请求先送到节点，再由它替你去访问国外网站，把结果传回来。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-ip": {"kicker": "第 3 节 · L3", "title": "机房 IP", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "好比一栋楼所有人都用同一个门牌号收快递，网站一看就觉得可疑。结果就是多弹验证码、注册付款被反复验证，严格的网站甚至直接封号。"}, {"type": "text", "text": "从机房服务器出去的网络地址，往往成千上万人共用一个。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-homeband": {"kicker": "第 3 节 · L3", "title": "家庭宽带", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "网站看来就是一个正常的家庭用户，比机房 IP 更不容易被拦。"}, {"type": "text", "text": "像普通人家里装的宽带一样的网络出口。本课暂时用不到，以后专门用要求严格的工具时再考虑。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-sub": {"kicker": "第 3 节 · L3", "title": "订阅地址", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "相当于你家 Wi-Fi 的密码加门钥匙，客户端靠它才能连上网。谁拿到这串地址谁就能用你花钱买的网络，所以只存在自己的备忘录里，绝不外传。"}, {"type": "text", "text": "服务商给你的一串专属链接，里面装着所有节点的配置。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-vpn": {"kicker": "第 3 节 · L3", "title": "VPN", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "国内封的是一份黑名单，VPN 把你要访问的内容包装起来，防火墙认不出是去哪儿，请求先到海外节点，由节点替你访问目标网站再把结果传回来。「翻墙」「科学上网」说的都是它。"}, {"type": "text", "text": "一种把你的上网请求「打包伪装」后再送出去的技术。按课堂笔记原样记下即可。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-fw": {"kicker": "第 3 节 · L3", "title": "防火墙", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "VPN 能通过，是因为包装后的请求它认不出来。"}, {"type": "text", "text": "守在网络出口的一道检查关卡，按黑名单拦下不让访问的网站。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-dock": {"kicker": "第 3 节 · L3", "title": "程序坞", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "相当于桌面上的「常用工具架」，点一下就能打开软件，比如备忘录就在这里。"}, {"type": "text", "text": "苹果电脑屏幕最下方那一排常用软件图标，也叫 Dock。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-rule": {"kicker": "第 4 节 · L3", "title": "规则模式", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "好比小区门口的分拣员：国内网站走国内的路，国外网站和 AI 走代理。一直开着也不影响国内软件。"}, {"type": "text", "text": "客户端自动分流的模式，平时默认用它。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-global": {"kicker": "第 4 节 · L3", "title": "全局模式", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "好比所有快递都走国际中转仓。"}, {"type": "text", "text": "所有上网流量一律走代理，不管是国内还是国外网站。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-direct": {"kicker": "第 4 节 · L3", "title": "直连模式", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "相当于把客户端关了。"}, {"type": "text", "text": "所有流量都不走代理，直接用本地网络。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-latency": {"kicker": "第 4 节 · L3", "title": "延迟", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "数字越小，网页打开、AI 回话就越快。客户端里点小闪电测出来的就是每个节点的延迟，绿色表示能用，挑数字低的用。"}, {"type": "text", "text": "你的请求从发出到收到回应要等多久。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-sysproxy": {"kicker": "第 4 节 · L3", "title": "系统代理", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "客户端开着但这个开关没开，就等于没走代理，国外网站照样打不开。所以装好客户端后一定要确认它是打开的。"}, {"type": "text", "text": "让整台电脑的网络都交给客户端去管的总开关。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-tun": {"kicker": "第 4 节 · L3", "title": "虚拟网卡", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "相当于在总水管上再加一个总阀门。本课用到的设置里一般可以关掉。"}, {"type": "text", "text": "在电脑上模拟出一块「假网卡」，把那些不听系统代理设置的程序也强行接管过来。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-plugin": {"kicker": "第 4 节 · L3", "title": "插件", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "好比给手机装个 App，让浏览器多出翻译等本事。插件跟着谷歌账号走，换电脑登录同一账号就会自动装回来。"}, {"type": "text", "text": "装进浏览器里的小功能，也叫扩展程序，工具栏上的图标像一块拼图。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-dev": {"kicker": "第 4 节 · L3", "title": "开发者模式", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "好比手机允许安装「未知来源」的 App。只装商店里的插件时不用开。"}, {"type": "text", "text": "浏览器扩展页里的一个开关，打开后可以安装不是从官方商店下载的插件，比如自己写的插件。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-routine": {"kicker": "第 5 节 · L3", "title": "例行任务", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "好比设了个每天早上 8 点响的闹钟，只是响的是一份 AI 日报。可以在 Bot 侧边栏里查看、改时间或关闭。"}, {"type": "text", "text": "给 Bot 设定的定时任务，到点自动执行，不用你每次提醒。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-oss": {"kicker": "第 5 节 · L3", "title": "开源", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "很多 AI 模型发布后会放到开源平台上，供大家直接拿去用。"}, {"type": "text", "text": "把模型或代码公开放出来，谁都可以下载、使用、修改。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-agent": {"kicker": "第 6 节 · L3", "title": "Agent", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "它可以搜资料、整理内容、在电脑上一步步操作，把原本要你自己花时间做的实际操作接过去。"}, {"type": "text", "text": "能替你动手做事的 AI，不只是陪你聊天。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-cloud": {"kicker": "第 6 节 · L3", "title": "云电脑", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "Bot 在它上面打开网页、点按钮、发消息，不占用你自己的电脑，你照常干你的活。本课用的云电脑每人一台，硬件在美国服务器，配置较低，操作会有点卡。"}, {"type": "text", "text": "放在网上的一台电脑，硬件不在你桌上，而在远处的服务器里，通过网络使用。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-ram": {"kicker": "第 6 节 · L3", "title": "运行内存", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "空间越小，同时处理的东西一多就越容易卡。本课的云电脑是 8G 运行内存，所以操作会卡。"}, {"type": "text", "text": "电脑干活时临时存放正在处理的东西的空间。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-skill": {"kicker": "第 6 节 · L3", "title": "Skill", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "遇到对得上的任务，Agent 就自动拿出来照着做，不用你每次重新教。它只管某一类任务，不是通用的；有了它，同一类任务每次都能按同一个标准完成。"}, {"type": "text", "text": "一套写好、能直接拿来用的使用说明书，里面写着做某一类任务的步骤、注意点、需要的信息和材料。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-manager": {"kicker": "第 6 节 · L3", "title": "总管 Bot", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "任务只交给它，它判断交给哪个子 Bot 最合适；还能帮你批量建 Bot、拉群讨论、自动换头像。"}, {"type": "text", "text": "Bot 列表里默认排在最上面、右边带星标的那个 Bot。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-subbot": {"kicker": "第 6 节 · L3", "title": "子 Bot", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "总管 Bot 收到任务后，会转给最合适的子 Bot 去做。比如名词解释 Bot、AI 日报 Bot。"}, {"type": "text", "text": "总管 Bot 之外、各管一摊事的 Bot。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-pin": {"kicker": "第 6 节 · L3", "title": "置顶", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "它就一直待在那儿，不会被挤下去。没置顶的 Bot 按和你最近发言的先后排列。"}, {"type": "text", "text": "把常用的 Bot 固定在列表最上面。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-quota": {"kicker": "第 6 节 · L3", "title": "周用量", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "每天看一眼用了多少，才知道该省着用还是赶紧用。一个月有 4 次重置机会。"}, {"type": "text", "text": "按周计算的使用额度，会定期重置。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-md": {"kicker": "第 6 节 · L3", "title": "Markdown", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "人看着就是普通文字加几个符号，AI 却能分清哪里是标题、哪里是重点，不容易把重要信息当成不重要的。"}, {"type": "text", "text": "一种用简单符号标出层次的文字写法，简称 MD。行首一个井号加空格是一级标题，两个是二级，三个是三级，还可以用序号和加粗。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-html": {"kicker": "第 6 节 · L3", "title": "HTML", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "页面上的样式、大小、颜色、画框、线条全由背后的代码生成，所以用它做出来的笔记和汇报好看、整齐。本课每天的作业都用 HTML 形式上传。"}, {"type": "text", "text": "网页文件，后缀是 .html，用浏览器直接打开。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-report": {"kicker": "第 7 节 · L3", "title": "成绩报告", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "作业二只看这份报告的结果。"}, {"type": "text", "text": "做完 Bot 出的题以后，由 AI 判断对错并生成的结果汇总。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-copy": {"kicker": "第 7 节 · L3", "title": "副本", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "别人点开分享链接后，这份 Bot 会出现在他自己的左侧栏里，他可以在自己那份上修改。"}, {"type": "text", "text": "把你的 Bot 复制出一份。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-template": {"kicker": "第 7 节 · L3", "title": "模板", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "点「创建副本」生成的就是公开模板，谁点开都能加入自己的左侧栏，再按自己的需要改。"}, {"type": "text", "text": "公开出去、供别人直接拿来用的现成 Bot。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "term-key": {"kicker": "第 7 节 · L3", "title": "密钥", "width": "sm", "blocks": [{"type": "callout", "tone": "info", "title": "先听一句", "text": "在公开平台投稿时，把它粘贴到上传密钥栏。"}, {"type": "text", "text": "每位学员一个的专用字符，用来限定只有本班学员能发布。"}, {"type": "links", "items": [{"title": "回到名词口袋", "text": "看其他词", "open": "terms"}]}]}, "learned": {"kicker": "学到了什么 · L2", "title": "今天学到了什么", "lead": "工具、知识点、装网与建 Bot 的流程，还有几类 Bot 各自干什么。点下面继续看细节。", "width": "lg", "tags": ["工具", "知识点", "流程", "Bot"], "blocks": [{"type": "text", "size": "lg", "text": "先把今天学到的东西分成四层：用什么工具、记住什么道理、按什么流程做、Bot 能分成哪几类。"}, {"type": "cards", "columns": 2, "items": [{"title": "AI 工具有哪些类型", "text": "对话学习、录音转写、联网工具、环境工具，还有 Memory 与 Obsidian。", "open": "tools-types"}, {"title": "AI 知识点", "text": "先电脑后 AI，不迷信工具，品味和验收，Prompt、Skill、Markdown、HTML。", "open": "knowledge"}, {"title": "装网与建 Bot 的流程", "text": "服务商和客户端分开；三轮对话；录屏做成 Skill。", "open": "flows"}, {"title": "Bot 类型和功能", "text": "总管、日报、名词解释、额度管家、陪读、生图、定时任务。", "open": "bot-types"}]}, {"type": "callout", "tone": "key", "title": "一句话", "text": "工具到了瓶颈，拉开差距的是你自己。作业和细节都在下钻页里。"}], "next": "tools-types"}, "tools-types": {"kicker": "学到了 · L3", "title": "AI 工具有什么类型", "lead": "先按用途记，装的时候不容易乱。", "width": "md", "blocks": [{"type": "cards", "columns": 2, "items": [{"title": "对话和学习", "text": "DeepSeek、Workbody、豆包；课上还提到 ChatGPT、Gemini、Claude、Grok。", "open": "learn-course"}, {"title": "把课留下来", "text": "通义听悟：边录边转，每天上午、下午、晚上各一场。", "open": "tingwu"}, {"title": "联网工具", "text": "服务商爱坤（IKUU）；电脑客户端 FI Plug；苹果手机小火箭。", "open": "provider"}, {"title": "环境补齐", "text": "Chrome、沉浸式翻译、微信输入法、截图工具；按需 163 邮箱。", "open": "chrome"}, {"title": "Memory", "text": "记住你的习惯和反馈，越用越懂你。", "open": "memory-obsidian"}, {"title": "Obsidian", "text": "资料存本地给 AI 调用，不必自己天天打开。", "open": "memory-obsidian"}]}], "prev": "learned", "next": "knowledge"}, "knowledge": {"kicker": "学到了 · L3", "title": "AI 知识点有些什么", "lead": "最要紧的几句，先记住，再往下挖。", "width": "md", "blocks": [{"type": "steps", "items": [{"title": "先电脑，再 AI", "text": "AI 的能力目前锁在电脑上。不会用电脑，就用不上 AI。", "open": "post-ai"}, {"title": "不迷信工具", "text": "不要死磕更强模型、新会员和「神 Prompt」。拉开差距的是自己。", "open": "tools-mindset"}, {"title": "品味和验收", "text": "价值在于谁来验收。只用现成答案，更容易被代替。", "open": "taste"}, {"title": "Prompt 是什么", "text": "输入的全部信息都叫 Prompt。结构：我是谁 + 我想干什么 + 希望你具体做什么。", "open": "prompt-def"}, {"title": "调教四步", "text": "先让它写到草稿箱，自己也写一份，再让它对比差别，找到感觉后再代写。", "open": "tune-ai"}, {"title": "其他关键词", "text": "Skill、Markdown、HTML、token、云电脑、总管与子 Bot。", "open": "terms"}]}], "prev": "tools-types", "next": "flows"}, "flows": {"kicker": "学到了 · L3", "title": "今天学到的关键流程", "lead": "装网是两件事；建 Bot 要测；重复操作可以录一遍做成 Skill。", "width": "md", "blocks": [{"type": "text", "text": "### 如何安装联网环境\n\n1. 在服务商那里注册，买一个月，支付时关掉自动续费。\n2. 把 Clash 订阅地址存进备忘录，备注「VPN 订阅地址」，绝不外传。\n3. 安装 FI Plug；打不开就到「隐私与安全」里点「仍然要打开」。\n4. 开规则模式和系统代理，节点优先选美国。\n5. 手机用同一条订阅地址：苹果用小火箭，安卓走谷歌商店。"}, {"type": "links", "items": [{"title": "服务商：注册与购买", "text": "爱坤、一个月、关掉自动续费", "open": "provider"}, {"title": "保存订阅地址", "text": "钥匙只存在自己的备忘录", "open": "subscribe-save"}, {"title": "安装 FI Plug", "text": "拖进程序文件夹，必要时放行", "open": "fiplug"}, {"title": "模式和选节点", "text": "规则模式、系统代理、美国节点", "open": "modes-nodes"}, {"title": "手机配置", "text": "小火箭 / Google Play", "open": "phone-setup"}]}, {"type": "text", "text": "### 如何建立自己的 Bot\n\n最小流程：新建 → 定头像、名字、颜色 → 告诉它要干什么 → 实测一次。\n\n第一个日报 Bot 是三轮对话：先圈信息源，再定格式和每天 8 点推送，最后说「测一下」，看到结果才算数。重复的电脑操作，可以录一遍，让 Bot 总结成 Skill，设好定时任务后再测试。Bot 多了就分组、置顶，任务只发给总管。"}, {"type": "links", "items": [{"title": "第一个日报 Bot", "text": "三轮对话，一定要测", "open": "daily-bot"}, {"title": "建 Bot 最小流程", "text": "四步就够", "open": "build-flow"}, {"title": "录屏做成 Skill", "text": "云电脑里录一遍", "open": "record-skill"}, {"title": "总管来分派", "text": "任务只发给带星标的总管", "open": "manager-bot"}]}], "prev": "knowledge", "next": "bot-types"}, "bot-types": {"kicker": "学到了 · L3", "title": "Bot 的几个类型和功能", "lead": "课上明确提到的这些，先分清谁干什么。", "width": "md", "blocks": [{"type": "table", "columns": ["类型", "功能"], "rows": [{"类型": "总管 Bot", "功能": "默认最上面、带星标。任务交给它，由它分派给子 Bot。", "open": "manager-bot"}, {"类型": "每日 AI 资讯日报", "功能": "每天定时汇总行业资讯，三轮对话后必须测一遍。", "open": "daily-bot"}, {"类型": "专业名词解释", "功能": "先讲寓言故事，再补一段直白解释，尽量不套娃。", "open": "explain-bot"}, {"类型": "额度管家", "功能": "看用量，提醒该省就省、该用就用。", "open": "quota"}, {"类型": "陪读小助手", "功能": "课后把录音和笔记整理成复习稿。", "open": "reader-bot"}, {"类型": "生图 Bot", "功能": "按设定好的风格给新 Bot 换头像。", "open": "avatar"}, {"类型": "定时任务 Bot", "功能": "签到、分享链接等重复操作，录一遍或说清楚再测。", "open": "bot-uses"}]}], "prev": "flows"}, "hardships": {"kicker": "难点 · L2", "title": "遇到了什么难点，解决了什么", "lead": "按笔记里反复出现的坎来记。先知道卡在哪，再看课上怎么过。", "width": "md", "tags": ["难点", "解决"], "blocks": [{"type": "accordion", "openFirst": true, "items": [{"q": "最大的门槛其实是电脑", "a": "不会用电脑，就用不上锁在电脑里的 AI。解决办法：先把电脑办公用起来，再学 AI。", "blocks": [{"type": "text", "text": "不会用电脑，就用不上锁在电脑里的 AI。解决办法：先把电脑办公用起来，再学 AI。"}, {"type": "links", "items": [{"title": "先会电脑，再谈 AI", "open": "post-ai"}]}]}, {"q": "很多国外 AI 工具打不开", "a": "国内访问受限，或对方不对国内开放。解决：分清服务商和客户端，钥匙是订阅地址。FI Plug 在 Mac 上常提示打不开，到「隐私与安全」里允许即可。多人共用机房 IP 容易多弹验证码，Claude 甚至可能封号；家庭宽带方案目前用不到，先知道有这回事。", "blocks": [{"type": "text", "text": "国内访问受限，或对方不对国内开放。解决：分清服务商和客户端，钥匙是订阅地址。FI Plug 在 Mac 上常提示打不开，到「隐私与安全」里允许即可。多人共用机房 IP 容易多弹验证码，Claude 甚至可能封号；家庭宽带方案目前用不到，先知道有这回事。"}, {"type": "links", "items": [{"title": "为什么打不开", "open": "why-blocked"}, {"title": "机房 IP", "open": "datacenter-ip"}, {"title": "保存订阅地址", "open": "subscribe-save"}, {"title": "FI Plug 放行", "open": "fiplug"}]}]}, {"q": "事后转写录音很耗 token", "a": "不要事后再让 AI 转写整场录音。课前打开通义听悟，边录边转；每天三场必须录全。", "blocks": [{"type": "text", "text": "不要事后再让 AI 转写整场录音。课前打开通义听悟，边录边转；每天三场必须录全。"}, {"type": "links", "items": [{"title": "通义听悟怎么用", "open": "tingwu"}]}]}, {"q": "AI 说「好了」不算数", "a": "必须自己看到结果。日报第三轮说「测一下」；录屏做成 Skill 后也一定要测试。", "blocks": [{"type": "text", "text": "必须自己看到结果。日报第三轮说「测一下」；录屏做成 Skill 后也一定要测试。"}, {"type": "links", "items": [{"title": "日报第三轮", "open": "daily-bot"}, {"title": "录屏一定要测", "open": "record-steps"}]}]}, {"q": "云电脑、登录和微信", "a": "云电脑能在后台干活、不占你自己的电脑，但不要让它发微信；登录常常需要人接手。", "blocks": [{"type": "text", "text": "云电脑能在后台干活、不占你自己的电脑，但不要让它发微信；登录常常需要人接手。"}, {"type": "links", "items": [{"title": "云电脑注意点", "open": "cloud-pc"}]}]}, {"q": "额度会悄悄用完", "a": "周用量按周重置，一个月大约 4 次。要每天看，必要时建额度管家。", "blocks": [{"type": "text", "text": "周用量按周重置，一个月大约 4 次。要每天看，必要时建额度管家。"}, {"type": "links", "items": [{"title": "额度管家", "open": "quota"}]}]}, {"q": "直接拿 AI 味回客户会被看出来", "a": "课上不信「一键去 AI 味」。靠自己的品味，用对比和验收来改。", "blocks": [{"type": "text", "text": "课上不信「一键去 AI 味」。靠自己的品味，用对比和验收来改。"}, {"type": "links", "items": [{"title": "模型味道", "open": "models-flavor"}, {"title": "调教四步", "open": "tune-ai"}, {"title": "品味决定价值", "open": "taste"}]}]}]}, {"type": "callout", "tone": "warn", "title": "先记住这两句", "text": "钥匙是订阅地址，不是客户端长什么样。AI 说好了不算数，必须看到结果。"}]}, "hut-practice": {"kicker": "小屋实践 · L2", "title": "回到小屋之后，先用这两个 Bot", "lead": "这一组就用你已经建好的两个 Bot，不要再当成还没建的任务。", "width": "md", "tags": ["小屋", "已建好"], "blocks": [{"type": "cards", "columns": 1, "items": [{"title": "每日华语热歌盘点", "text": "每天整理抖音、快手、网易云、QQ 音乐华语最热十首，分析曲风速度关键词，对照平台重合，做成带表格的报告。默认上午 10:30 推送。", "open": "hot-songs-bot"}, {"title": "民谣歌手歌单指南", "text": "按酒馆、博主或场合整理能唱、耳熟的歌单，做成可筛选搜索的参考页。已有民谣吉他弹唱 51 首、合唱流行 117 首。", "open": "playlist-guide"}]}, {"type": "steps", "items": [{"title": "分到「小屋」分组并置顶", "text": "这两个 Bot 已经建好了，先归到同一组，常用的固定在上面。", "open": "group-pin"}, {"title": "看一期热歌报告", "text": "打开《每日华语热歌盘点》，确认报告里有四平台热歌、分析、重合对照和表格。", "open": "hot-songs-bot"}, {"title": "按小屋场次出一份能唱歌单", "text": "让《民谣歌手歌单指南》按今晚或下场演出的场合出歌单，打开参考页看到结果。", "open": "playlist-guide"}]}, {"type": "callout", "tone": "key", "title": "跑通的标准", "text": "不是再去新建，而是各做一件真事，并且你自己看到结果。课上那句还管用：AI 说「好了」不算数。"}, {"type": "text", "text": "如果以后还要加协调角色，可以把任务交给总管 Bot，由它分派。但这一组的主角，就是这两个已经建好的 Bot。"}, {"type": "links", "items": [{"title": "总管 Bot 怎么分派", "text": "可选，不是这一组的前提", "open": "manager-bot"}, {"title": "课堂日报 Bot 的三轮流程", "text": "方法还在「学到了什么」里", "open": "daily-bot"}]}]}, "hot-songs-bot": {"kicker": "小屋 · L3", "title": "每日华语热歌盘点", "lead": "这是你已经建好的 Bot，不是还要去新建的。它就是课上「日报 Bot + 三轮对话一定要测」在小屋里的实践版。", "width": "md", "tags": ["已建好", "日报实践"], "blocks": [{"type": "callout", "tone": "key", "title": "它做什么", "text": "每天整理抖音、快手、网易云音乐和 QQ 音乐的华语最热十首；分析每首歌的曲风、速度和关键词；再对照各平台有哪些歌重合、风格和速度更偏什么，做成带表格的报告发到聊天里。默认每天上午十点半推送。"}, {"type": "steps", "items": [{"title": "确认例行任务", "text": "看侧边栏里的定时推送，默认上午 10:30。能改时间，但先确认它会到点跑。"}, {"title": "看一期完整报告", "text": "核对有没有四平台热歌、曲风速度关键词、重合对照和表格。AI 说好了不算数，必须看到结果。"}, {"title": "分到「小屋」并置顶", "text": "常用的固定在上面，方便每天打开。", "open": "group-pin"}]}, {"type": "callout", "tone": "tip", "title": "和课堂日报的关系", "text": "课堂里第一个 AI 资讯日报的三轮对话流程，仍在「学到了什么」里。这个热歌盘点，是同一套方法用在小屋音乐工作上。"}, {"type": "links", "items": [{"title": "回到小屋这一组", "open": "hut-practice"}, {"title": "课堂：第一个日报 Bot 怎么做", "text": "三轮对话流程还在这里", "open": "daily-bot"}]}], "next": "playlist-guide"}, "playlist-guide": {"kicker": "小屋 · L3", "title": "民谣歌手歌单指南", "lead": "这是你已经建好的 Bot，直接服务小屋现场，不是概念练习。", "width": "md", "tags": ["已建好", "现场歌单"], "blocks": [{"type": "callout", "tone": "key", "title": "它做什么", "text": "帮你整理现场能唱、听众耳熟能详的歌单。可以按民谣酒馆、吉他弹唱博主（视频号、抖音、快手）梳理常唱曲目，也可以按清吧驻唱、KTV 合唱、毕业晚会、聚会嗨歌等场合来做歌单，并做成能筛选、能搜索的参考页，写明为什么常唱、适合什么场景。"}, {"type": "cards", "columns": 2, "items": [{"title": "耳熟能详：民谣与吉他弹唱参考歌单", "text": "已有 51 首。"}, {"title": "适合合唱的流行歌曲歌单", "text": "已有 117 首。"}]}, {"type": "steps", "items": [{"title": "按小屋场次提需求", "text": "比如清吧驻唱、民谣酒馆、聚会嗨歌，让它出一份能唱的歌单。"}, {"title": "打开参考页核对", "text": "能筛选、能搜索，并看清为什么常唱、适合什么场景。看到结果才算跑通。"}, {"title": "分到「小屋」并置顶", "text": "和热歌盘点放在同一组。", "open": "group-pin"}]}, {"type": "links", "items": [{"title": "回到小屋这一组", "open": "hut-practice"}, {"title": "每日华语热歌盘点", "open": "hot-songs-bot"}]}], "prev": "hot-songs-bot"}}, "footer": {"title": "白亮 AI 学习 · 第一天", "text": "根据今日课堂笔记整理，口语化汇总，没有添上课没讲的步骤或数字。", "note": "水球泡老师有话说：习惯用电脑工作，再爱上 AI。如果你想学习，无论想学什么，跟 AI 学。不光要改 AI，关键要改自己。 · 2026-11-30"}};
+</script>
+<script>
+(function () {
+  var P = window.PAGE || {};
+  var stack = [];
+  var backdrop = document.getElementById("backdrop");
+  var drawer = document.getElementById("drawer");
+  var bodyEl = document.getElementById("drawer-body");
+  var crumbsEl = document.getElementById("crumbs");
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  function md(s) {
+    if (s == null) return "";
+    var h = esc(s);
+    h = h.replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/==([^=]+)==/g, "<strong>$1</strong>")
+      .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>")
+      .replace(/\[\[([^\]]+)\]\]/g, function (_, t) {
+        var id = termId(t);
+        return id
+          ? "<a href='javascript:void 0' data-open='" + id + "'>" + t + "</a>"
+          : "<strong>" + t + "</strong>";
+      })
+      .replace(/\[([^\]]+)\]\((@|#!?\/?)?([^)]+)\)/g, function (_, t, at, u) {
+        if (at === "@") return "<a href='javascript:void 0' data-open='" + u + "'>" + t + "</a>";
+        return "<a href='" + u + "' target='_blank' rel='noopener'>" + t + "</a>";
+      })
+      .replace(/\n/g, "<br>");
+    return h;
+  }
+  function prose(s) {
+    if (Array.isArray(s)) s = s.join("\n\n");
+    return String(s || "").split(/\n\s*\n/).map(function (blk) {
+      var lines = blk.split("\n");
+      if (lines.every(function (l) { return /^\s*[-•*]\s+/.test(l); }))
+        return "<ul>" + lines.map(function (l) { return "<li>" + md(l.replace(/^\s*[-•*]\s+/, "")) + "</li>"; }).join("") + "</ul>";
+      if (lines.every(function (l) { return /^\s*\d+[.、)]\s*/.test(l); }))
+        return "<ol>" + lines.map(function (l) { return "<li>" + md(l.replace(/^\s*\d+[.、)]\s*/, "")) + "</li>"; }).join("") + "</ol>";
+      if (/^#{1,4}\s/.test(blk)) return "<h3>" + md(blk.replace(/^#+\s/, "")) + "</h3>";
+      return "<p>" + md(blk) + "</p>";
+    }).join("");
+  }
+  var TERM_MAP = {
+    "AI": "term-ai", "后 AI 时代": "term-post-ai", "Bot": "term-bot", "Prompt": "term-prompt",
+    "Memory": "term-memory", "大模型": "term-model", "token": "term-token", "音字同步": "term-sync",
+    "节点": "term-node", "机房 IP": "term-ip", "家庭宽带": "term-homeband", "订阅地址": "term-sub",
+    "VPN": "term-vpn", "防火墙": "term-fw", "程序坞": "term-dock", "规则模式": "term-rule",
+    "全局模式": "term-global", "直连模式": "term-direct", "延迟": "term-latency", "系统代理": "term-sysproxy",
+    "虚拟网卡": "term-tun", "插件": "term-plugin", "开发者模式": "term-dev", "例行任务": "term-routine",
+    "开源": "term-oss", "Agent": "term-agent", "云电脑": "term-cloud", "运行内存": "term-ram",
+    "Skill": "term-skill", "总管 Bot": "term-manager", "子 Bot": "term-subbot", "置顶": "term-pin",
+    "周用量": "term-quota", "Markdown": "term-md", "HTML": "term-html", "成绩报告": "term-report",
+    "副本": "term-copy", "模板": "term-template", "密钥": "term-key", "通义听悟": "tingwu"
+  };
+  function termId(t) { return TERM_MAP[t] || null; }
+
+  function openId(obj) { return obj && (obj.open || obj.page); }
+
+  function renderBlock(b) {
+    if (!b || !b.type) return "";
+    var title = b.title ? "<h3 class='bh'>" + md(b.title) + "</h3>" : "";
+    var desc = b.desc ? "<p class='lead' style='margin:0 0 12px;color:var(--muted)'>" + md(b.desc) + "</p>" : "";
+    switch (b.type) {
+      case "text":
+        return "<div class='block'><div class='prose" + (b.size === "lg" ? " quote" : "") + "'>" + prose(b.text) + "</div></div>";
+      case "quote":
+        return "<div class='block'><blockquote class='quote'>" + md(b.text) + (b.by ? "<cite>" + esc(b.by) + (b.role ? " · " + esc(b.role) : "") + "</cite>" : "") + "</blockquote></div>";
+      case "callout":
+        return "<div class='block callout " + esc(b.tone || "") + "'" + (openId(b) ? " data-open='" + openId(b) + "' style='cursor:pointer'" : "") + ">" + (b.title ? "<p class='t'>" + md(b.title) + "</p>" : "") + "<div class='prose'>" + prose(b.text) + "</div></div>";
+      case "steps":
+        return "<div class='block'>" + title + "<div class='steps'>" + (b.items || []).map(function (it, i) {
+          var o = typeof it === "string" ? { title: it } : it;
+          var oid = openId(o);
+          return "<button class='step-row" + (oid ? " clicky" : "") + "'" + (oid ? " data-open='" + oid + "'" : "") + "><span class='n'>" + String(i + 1).padStart(2, "0") + "</span><div><h4>" + md(o.title || o) + "</h4>" + (o.text ? "<p>" + md(o.text) + "</p>" : "") + "</div></button>";
+        }).join("") + "</div></div>";
+      case "cards":
+        return "<div class='block'>" + title + "<div class='d-cards'>" + (b.items || []).map(function (it) {
+          var oid = openId(it);
+          return "<button class='d-card" + (oid ? " clicky" : "") + "'" + (oid ? " data-open='" + oid + "'" : "") + "><h4>" + md(it.title || it.label || "") + "</h4>" + (it.text ? "<p>" + md(it.text) + "</p>" : "") + "</button>";
+        }).join("") + "</div></div>";
+      case "table":
+        var cols = (b.columns || []).map(function (c) { return typeof c === "string" ? c : (c.label || c.key); });
+        var keys = (b.columns || []).map(function (c) { return typeof c === "string" ? c : (c.key || c.label); });
+        var rows = (b.rows || []).map(function (r) {
+          var oid = openId(r);
+          var cells;
+          if (Array.isArray(r)) cells = r;
+          else cells = keys.map(function (k) { return r[k]; });
+          return "<tr" + (oid ? " class='clicky' data-open='" + oid + "'" : "") + ">" + cells.map(function (v) { return "<td>" + md(v == null ? "" : String(v)) + "</td>"; }).join("") + "</tr>";
+        }).join("");
+        return "<div class='block'>" + title + "<div class='table-wrap'><table class='d-table'><thead><tr>" + cols.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr></thead><tbody>" + rows + "</tbody></table></div></div>";
+      case "code":
+        return "<div class='block'><div class='codebox'><div class='lab'><span>" + esc(b.label || b.lang || "prompt") + "</span><button type='button' data-copy>复制</button></div><pre>" + esc(b.code || b.text || "") + "</pre></div></div>";
+      case "accordion":
+        return "<div class='block acc'>" + (b.items || []).map(function (it, i) {
+          return "<div class='acc-item" + (b.openFirst && i === 0 ? " on" : "") + "'><button type='button' data-acc>" + md(it.q || it.title) + "</button><div class='acc-body prose'>" + (it.blocks ? it.blocks.map(renderBlock).join("") : prose(it.a || it.text || "")) + "</div></div>";
+        }).join("") + "</div>";
+      case "tabs":
+        var tabs = b.tabs || [];
+        return "<div class='block' data-tabs><div class='tabs'>" + tabs.map(function (t, i) {
+          return "<button type='button' class='" + (i === 0 ? "on" : "") + "' data-tab='" + i + "'>" + esc(t.label) + "</button>";
+        }).join("") + "</div><div class='tab-panels'>" + tabs.map(function (t, i) {
+          return "<div class='tab-panel' style='" + (i === 0 ? "" : "display:none") + "'>" + (t.blocks || []).map(renderBlock).join("") + "</div>";
+        }).join("") + "</div></div>";
+      case "links":
+        return "<div class='block links'>" + (b.items || []).map(function (it) {
+          var oid = openId(it);
+          var inner = "<strong>" + md(it.title) + "</strong>" + (it.text ? "<span>" + md(it.text) + "</span>" : "");
+          if (oid) return "<button type='button' data-open='" + oid + "'>" + inner + "</button>";
+          if (it.href) return "<a href='" + esc(it.href) + "'>" + inner + "</a>";
+          return "<div class='d-card'>" + inner + "</div>";
+        }).join("") + "</div>";
+      case "flow":
+        return "<div class='block'>" + title + "<div class='flow'>" + (b.items || []).map(function (it, i, arr) {
+          var oid = openId(it);
+          return (i ? "<div class='arrow'>→</div>" : "") + "<div class='step'" + (oid ? " data-open='" + oid + "' style='cursor:pointer'" : "") + "><b>" + esc(it.arrow || String(i + 1).padStart(2, "0")) + "</b><p>" + md(it.title) + "</p>" + (it.text ? "<p style='font-weight:400;color:var(--muted);margin-top:6px'>" + md(it.text) + "</p>" : "") + "</div>";
+        }).join("") + "</div></div>";
+      case "timeline":
+        return "<div class='block'><div class='timeline'>" + (b.items || []).map(function (it) {
+          var oid = openId(it);
+          return "<div class='tl'" + (oid ? " data-open='" + oid + "' style='cursor:pointer'" : "") + "><div class='d'>" + esc(it.date || it.tag || "") + "</div><h4>" + md(it.title) + "</h4>" + (it.text ? "<p style='margin:0;color:var(--muted)'>" + md(it.text) + "</p>" : "") + "</div>";
+        }).join("") + "</div></div>";
+      case "compare":
+        return "<div class='block'><div class='compare'>" + (b.columns || []).map(function (c) {
+          return "<article class='" + (c.highlight ? "hi" : "") + "'><h3>" + md(c.title) + "</h3><ul>" + (c.items || []).map(function (x) { return "<li>" + md(x) + "</li>"; }).join("") + "</ul></article>";
+        }).join("") + "</div></div>";
+      case "stats":
+        return "<div class='block'><div class='stats' style='border-top:1px solid var(--line)'>" + (b.items || []).map(function (it) {
+          var oid = openId(it);
+          return "<div" + (oid ? " data-open='" + oid + "' style='cursor:pointer'" : "") + "><b>" + esc(it.value) + (it.unit ? "<small>" + esc(it.unit) + "</small>" : "") + "</b><span>" + md(it.label) + "</span></div>";
+        }).join("") + "</div></div>";
+      case "split":
+        var cols = b.cols || [];
+        return "<div class='block split-grid'>" + cols.map(function (col) {
+          return "<div>" + (col || []).map(renderBlock).join("") + "</div>";
+        }).join("") + "</div>";
+      case "chart":
+        if (b.chart === "bar" || !b.chart) {
+          var labels = b.labels || (b.items || []).map(function (x) { return x.label; });
+          var data = b.data || (b.items || []).map(function (x) { return x.value; });
+          var max = Math.max.apply(null, data.concat([1]));
+          return "<div class='block'>" + title + desc + "<div class='bars'>" + labels.map(function (lb, i) {
+            var pct = Math.max(1.5, (Number(data[i]) / max) * 100);
+            return "<div class='bar-row'><span>" + esc(lb) + "</span><div class='track'><i style='width:" + pct + "%'></i></div><em>" + esc(data[i]) + (b.unit ? esc(b.unit) : "") + "</em></div>";
+          }).join("") + "</div></div>";
+        }
+        return "<div class='block'>" + title + "</div>";
+      case "mindmap":
+        function tree(n) {
+          if (typeof n === "string") return "<li>" + esc(n) + "</li>";
+          var oid = openId(n);
+          var lab = oid ? "<button type='button' data-open='" + oid + "'>" + esc(n.label) + "</button>" : "<strong>" + esc(n.label) + "</strong>";
+          var kids = (n.children || []).map(tree).join("");
+          return "<li>" + lab + (n.text ? "<div style='color:var(--muted);font-size:12.5px'>" + esc(n.text) + "</div>" : "") + (kids ? "<ul>" + kids + "</ul>" : "") + "</li>";
+        }
+        return "<div class='block tree'><ul>" + tree(b.root || { label: "" }) + "</ul></div>";
+      case "graph":
+        var groups = {};
+        (b.nodes || []).forEach(function (n) {
+          var g = n.group || "其他";
+          (groups[g] = groups[g] || []).push(n);
+        });
+        return "<div class='block'>" + title + "<div class='d-cards'>" + Object.keys(groups).map(function (g) {
+          return "<div class='d-card'><h4>" + esc(g) + "</h4>" + groups[g].map(function (n) {
+            var oid = openId(n);
+            return "<p>" + (oid ? "<a href='javascript:void 0' data-open='" + oid + "'>" + esc(n.label) + "</a>" : esc(n.label)) + (n.text ? " · " + esc(n.text) : "") + "</p>";
+          }).join("") + "</div>";
+        }).join("") + "</div></div>";
+      case "html":
+        return "<div class='block'>" + (b.html || "") + "</div>";
+      default:
+        return b.text ? "<div class='block prose'>" + prose(b.text) + "</div>" : "";
+    }
+  }
+
+  function pageById(id) {
+    var pages = P.pages || {};
+    if (Array.isArray(pages)) {
+      for (var i = 0; i < pages.length; i++) if (pages[i].id === id) return pages[i];
+      return null;
+    }
+    return pages[id] || null;
+  }
+
+  function renderPage(id) {
+    var p = pageById(id);
+    if (!p) return "<p>没有找到这一页。</p>";
+    var html = "<div class='lhero'><p class='ey'>" + md(p.kicker || "") + "</p><h2>" + md(p.title || "") + "</h2>" + (p.lead ? "<p class='lead'>" + md(p.lead) + "</p>" : "") + (p.tags ? "<div class='chips'>" + p.tags.map(function (t) { return "<span class='chip'>" + esc(t) + "</span>"; }).join("") + "</div>" : "") + "</div>";
+    html += (p.blocks || []).map(renderBlock).join("");
+    if (p.prev || p.next) {
+      html += "<div class='pager'>";
+      html += p.prev ? "<button type='button' data-open='" + p.prev + "'>上一篇</button>" : "<span></span>";
+      html += p.next ? "<button type='button' data-open='" + p.next + "'>下一篇</button>" : "<span></span>";
+      html += "</div>";
+    }
+    return html;
+  }
+
+  function crumbs() {
+    crumbsEl.innerHTML = stack.map(function (id, i) {
+      var p = pageById(id);
+      var t = (p && p.title) || id;
+      if (i === stack.length - 1) return "<span>" + esc(t) + "</span>";
+      return "<button type='button' data-jump='" + i + "'>" + esc(t) + "</button> / ";
+    }).join("");
+  }
+
+  function openPage(id, replaceLast) {
+    if (!pageById(id)) return;
+    if (replaceLast && stack.length) stack[stack.length - 1] = id;
+    else if (stack[stack.length - 1] !== id) stack.push(id);
+    bodyEl.innerHTML = renderPage(id);
+    crumbs();
+    drawer.classList.add("on");
+    backdrop.classList.add("on");
+    document.body.style.overflow = "hidden";
+    drawer.setAttribute("aria-hidden", "false");
+    bodyEl.scrollTop = 0;
+  }
+  function closeAll() {
+    stack = [];
+    drawer.classList.remove("on");
+    backdrop.classList.remove("on");
+    document.body.style.overflow = "";
+    drawer.setAttribute("aria-hidden", "true");
+  }
+  function showTop() {
+    var id = stack[stack.length - 1];
+    bodyEl.innerHTML = renderPage(id);
+    crumbs();
+    bodyEl.scrollTop = 0;
+  }
+  function back() {
+    if (stack.length <= 1) { closeAll(); return; }
+    stack.pop();
+    showTop();
+  }
+
+  function onClick(e) {
+    var acc = e.target.closest("[data-acc]");
+    if (acc) {
+      acc.parentElement.classList.toggle("on");
+      return;
+    }
+    var tab = e.target.closest("[data-tab]");
+    if (tab) {
+      var root = tab.closest("[data-tabs]");
+      var i = +tab.getAttribute("data-tab");
+      root.querySelectorAll("[data-tab]").forEach(function (b, j) { b.classList.toggle("on", j === i); });
+      root.querySelectorAll(".tab-panel").forEach(function (p, j) { p.style.display = j === i ? "" : "none"; });
+      return;
+    }
+    var copy = e.target.closest("[data-copy]");
+    if (copy) {
+      var pre = copy.closest(".codebox").querySelector("pre");
+      navigator.clipboard.writeText(pre.textContent).then(function () { copy.textContent = "已复制"; setTimeout(function () { copy.textContent = "复制"; }, 1200); });
+      return;
+    }
+    var jump = e.target.closest("[data-jump]");
+    if (jump) {
+      var idx = +jump.getAttribute("data-jump");
+      stack = stack.slice(0, idx + 1);
+      showTop();
+      return;
+    }
+    var t = e.target.closest("[data-open]");
+    if (t) {
+      e.preventDefault();
+      openPage(t.getAttribute("data-open"));
+    }
+  }
+
+  document.addEventListener("click", onClick);
+  document.getElementById("drawer-close").addEventListener("click", closeAll);
+  document.getElementById("drawer-back").addEventListener("click", back);
+  backdrop.addEventListener("click", closeAll);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && stack.length) closeAll();
+  });
+
+  // animate bars when visible
+  var io = "IntersectionObserver" in window ? new IntersectionObserver(function (ents) {
+    ents.forEach(function (en) {
+      if (en.isIntersecting) {
+        en.target.querySelectorAll(".track i").forEach(function (i) {
+          var w = i.style.width;
+          i.style.width = "0";
+          requestAnimationFrame(function () { i.style.transition = "width .8s ease"; i.style.width = w; });
+        });
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.3 }) : null;
+  document.querySelectorAll(".bars").forEach(function (el) { if (io) io.observe(el); });
+
+  window.Notes = { open: openPage, close: closeAll };
+})();
+
+</script>
+</body>
+</html>
